@@ -1,493 +1,299 @@
-// Sculpted 2.5D Majolica Bas-Relief Painters for Chambers I, II, IV, and VI — zero cartoon outlines,
-// matching our Venetian Canal (III) and Alhambra Atrium (V) with volumetric light, ashlar walls & drop shadows.
+// Sculpted Painterly Majolica Biomes for Chambers I, II, IV, and VI (escalated pools: 8, 10, 14, 18 flaws).
 
 const COURTYARD_ANOMALIES = [
-  { id: 0, x: 112, y: 146, r: 28, kind: 'hearth_glow', label: 'Hanging Arch Lantern' },
-  { id: 1, x: 302, y: 184, r: 30, kind: 'motif_swap', label: 'Carved Lion Medallion' },
-  { id: 2, x: 488, y: 162, r: 28, kind: 'fauna_swap', label: 'Courtyard Songbird' },
-  { id: 3, x: 148, y: 356, r: 28, kind: 'glaze_pigment', label: 'Citrus Tree Fruit' },
-  { id: 4, x: 458, y: 368, r: 28, kind: 'prop_omit', label: 'Potted Pomegranate Urn' },
-  { id: 5, x: 302, y: 452, r: 28, kind: 'water_invert', label: 'Octagonal Basin Cascade' },
-  { id: 6, x: 214, y: 256, r: 26, kind: 'tile_crest', label: 'Colonnade Pillar Crest' },
-  { id: 7, x: 388, y: 256, r: 26, kind: 'count_delta', label: 'Arch Keystone Band' },
+  { id: 0, x: 108, y: 126, r: 26, kind: 'fauna_swap', label: 'Cloister Roof Doves' },
+  { id: 1, x: 301, y: 152, r: 26, kind: 'hearth_glow', label: 'Archway Brass Lantern' },
+  { id: 2, x: 492, y: 196, r: 26, kind: 'shutter_state', label: 'East Balcony Shutters' },
+  { id: 3, x: 112, y: 274, r: 26, kind: 'sail_heraldry', label: 'Striped Citrus Awning' },
+  { id: 4, x: 486, y: 318, r: 26, kind: 'glaze_pigment', label: 'East Citrus Planter' },
+  { id: 5, x: 301, y: 406, r: 28, kind: 'water_invert', label: 'Majolica Fountain Arcs' },
+  { id: 6, x: 112, y: 446, r: 26, kind: 'count_delta', label: 'West Terracotta Lemons' },
+  { id: 7, x: 484, y: 452, r: 26, kind: 'tile_crest', label: 'Cobalt Amphora Urn' },
 ];
 
 const OLIVE_ANOMALIES = [
-  { id: 0, x: 112, y: 112, r: 28, kind: 'motif_swap', label: 'Hilltop Crescent Sun' },
-  { id: 1, x: 474, y: 136, r: 28, kind: 'fauna_swap', label: 'Dovecote Pigeons' },
-  { id: 2, x: 244, y: 224, r: 28, kind: 'hearth_glow', label: 'Millhouse Loft Window' },
-  { id: 3, x: 406, y: 278, r: 28, kind: 'pose_tilt', label: 'Olive Press Wheel' },
-  { id: 4, x: 118, y: 354, r: 28, kind: 'glaze_pigment', label: 'Oil Amphora Glaze' },
-  { id: 5, x: 312, y: 446, r: 28, kind: 'prop_omit', label: 'Stone Creek Lantern' },
-  { id: 6, x: 496, y: 414, r: 28, kind: 'count_delta', label: 'Terracotta Oil Jugs' },
-  { id: 7, x: 196, y: 484, r: 26, kind: 'water_invert', label: 'Creek Bridge Reflection' },
+  { id: 0, x: 118, y: 114, r: 24, kind: 'fauna_swap', label: 'Viaduct Sunset Swallows' },
+  { id: 1, x: 302, y: 132, r: 24, kind: 'motif_swap', label: 'Millhouse Chimney Plume' },
+  { id: 2, x: 498, y: 128, r: 24, kind: 'motif_swap', label: 'Dovecote Roof Weathervane' },
+  { id: 3, x: 234, y: 242, r: 24, kind: 'shutter_state', label: 'Mill Upper Window Shutters' },
+  { id: 4, x: 368, y: 244, r: 24, kind: 'hearth_glow', label: 'Mill Porch Brass Lantern' },
+  { id: 5, x: 498, y: 256, r: 24, kind: 'motif_swap', label: 'Dovecote Guild Crest' },
+  { id: 6, x: 108, y: 356, r: 26, kind: 'count_delta', label: 'Terrace Olive Oil Jars' },
+  { id: 7, x: 416, y: 348, r: 28, kind: 'pose_tilt', label: 'Timber Millwheel Spokes' },
+  { id: 8, x: 258, y: 462, r: 26, kind: 'water_invert', label: 'Millstream Floating Lantern' },
+  { id: 9, x: 496, y: 464, r: 26, kind: 'glaze_pigment', label: 'Stream Bank Amphorae' },
 ];
 
 const CLOISTER_ANOMALIES = [
-  { id: 0, x: 114, y: 122, r: 26, kind: 'motif_swap', label: 'West Trefoil Window' },
-  { id: 1, x: 302, y: 112, r: 26, kind: 'hearth_glow', label: 'Cloister Bell Lantern' },
-  { id: 2, x: 488, y: 122, r: 26, kind: 'glaze_pigment', label: 'East Wisteria Trellis' },
-  { id: 3, x: 118, y: 246, r: 26, kind: 'tile_crest', label: 'Arcade Spandrel Rosette' },
-  { id: 4, x: 256, y: 254, r: 26, kind: 'pose_tilt', label: 'Marble Sundial Gnomon' },
-  { id: 5, x: 422, y: 258, r: 26, kind: 'prop_omit', label: 'Fluted Cloister Urn' },
-  { id: 6, x: 528, y: 288, r: 26, kind: 'count_delta', label: 'Hanging Brass Censer' },
-  { id: 7, x: 164, y: 384, r: 28, kind: 'glaze_pigment', label: 'Peacock Tail Plumes' },
-  { id: 8, x: 344, y: 392, r: 26, kind: 'fauna_swap', label: 'Garden Peacock Crest' },
-  { id: 9, x: 244, y: 492, r: 26, kind: 'water_invert', label: 'Lily Pond Koi Fish' },
-  { id: 10, x: 468, y: 468, r: 26, kind: 'kiln_crack', label: 'Mosaic Border Finial' },
+  { id: 0, x: 112, y: 122, r: 22, kind: 'hearth_glow', label: 'West Horseshoe Brass Lamp' },
+  { id: 1, x: 301, y: 116, r: 22, kind: 'motif_swap', label: 'Central Spandrel Medallion' },
+  { id: 2, x: 490, y: 122, r: 22, kind: 'hearth_glow', label: 'East Horseshoe Brass Lamp' },
+  { id: 3, x: 112, y: 214, r: 22, kind: 'motif_swap', label: 'West Arch Lantern Glow' },
+  { id: 4, x: 301, y: 204, r: 22, kind: 'tile_crest', label: 'Center Arch Star Lattice' },
+  { id: 5, x: 490, y: 214, r: 22, kind: 'prop_omit', label: 'East Arch Hanging Incense' },
+  { id: 6, x: 64, y: 318, r: 22, kind: 'glaze_pigment', label: 'West Pomegranate Urn' },
+  { id: 7, x: 212, y: 318, r: 24, kind: 'motif_swap', label: 'West Silk Tapestry' },
+  { id: 8, x: 390, y: 318, r: 24, kind: 'motif_swap', label: 'East Silk Tapestry' },
+  { id: 9, x: 538, y: 318, r: 22, kind: 'count_delta', label: 'East Terracotta Planter' },
+  { id: 10, x: 146, y: 424, r: 26, kind: 'fauna_swap', label: 'Fanning Emerald Peacock' },
+  { id: 11, x: 301, y: 382, r: 26, kind: 'pose_tilt', label: 'Equatorial Brass Sundial' },
+  { id: 12, x: 458, y: 424, r: 26, kind: 'fauna_swap', label: 'East Balustrade Peacock' },
+  { id: 13, x: 301, y: 504, r: 26, kind: 'water_invert', label: 'Reflecting Pool Lotus' },
 ];
 
 const ASTRAL_ANOMALIES = [
-  { id: 0, x: 96, y: 112, r: 25, kind: 'motif_swap', label: 'Comet Tail Crest' },
-  { id: 1, x: 214, y: 104, r: 25, kind: 'count_delta', label: 'North Star Cluster' },
-  { id: 2, x: 392, y: 104, r: 25, kind: 'hearth_glow', label: 'Zenith Dome Oculus' },
-  { id: 3, x: 508, y: 112, r: 25, kind: 'motif_swap', label: 'Lunar Phase Disc' },
-  { id: 4, x: 96, y: 216, r: 25, kind: 'tile_crest', label: 'West Zodiac Seal' },
-  { id: 5, x: 302, y: 224, r: 26, kind: 'pose_tilt', label: 'Armillary Tilt Axis' },
-  { id: 6, x: 506, y: 216, r: 25, kind: 'tile_crest', label: 'East Zodiac Seal' },
-  { id: 7, x: 176, y: 294, r: 25, kind: 'glaze_pigment', label: 'Inner Ecliptic Ring' },
-  { id: 8, x: 426, y: 294, r: 25, kind: 'prop_omit', label: 'Brass Telescope Tube' },
-  { id: 9, x: 98, y: 368, r: 25, kind: 'glaze_pigment', label: 'West Celestial Globe' },
-  { id: 10, x: 302, y: 364, r: 25, kind: 'hearth_glow', label: 'Orrery Sun Core' },
-  { id: 11, x: 506, y: 368, r: 25, kind: 'glaze_pigment', label: 'East Celestial Globe' },
-  { id: 12, x: 178, y: 468, r: 25, kind: 'prop_omit', label: 'Scholar Scroll Stand' },
-  { id: 13, x: 302, y: 492, r: 25, kind: 'water_invert', label: 'Compass Floor Inlay' },
-  { id: 14, x: 432, y: 468, r: 25, kind: 'fauna_swap', label: 'Observatory Crest' },
+  { id: 0, x: 110, y: 106, r: 20, kind: 'motif_swap', label: 'West Zodiac Star Crest' },
+  { id: 1, x: 301, y: 94, r: 20, kind: 'hearth_glow', label: 'Dome Zenith Sunburst' },
+  { id: 2, x: 492, y: 106, r: 20, kind: 'motif_swap', label: 'East Zodiac Crescent' },
+  { id: 3, x: 86, y: 202, r: 20, kind: 'hearth_glow', label: 'West Lancet Starlight' },
+  { id: 4, x: 196, y: 186, r: 20, kind: 'glaze_pigment', label: 'Inner Cobalt Planet Orb' },
+  { id: 5, x: 406, y: 186, r: 20, kind: 'glaze_pigment', label: 'Outer Ruby Planet Orb' },
+  { id: 6, x: 516, y: 202, r: 20, kind: 'hearth_glow', label: 'East Lancet Comet' },
+  { id: 7, x: 144, y: 288, r: 22, kind: 'pose_tilt', label: 'West Brass Telescope' },
+  { id: 8, x: 301, y: 268, r: 24, kind: 'motif_swap', label: 'Armillary Core Sun Disc' },
+  { id: 9, x: 458, y: 288, r: 22, kind: 'prop_omit', label: 'East Celestial Sextant' },
+  { id: 10, x: 82, y: 368, r: 22, kind: 'hearth_glow', label: 'West Candelabra Flame' },
+  { id: 11, x: 208, y: 368, r: 22, kind: 'tile_crest', label: 'West Meridian Scroll' },
+  { id: 12, x: 394, y: 368, r: 22, kind: 'tile_crest', label: 'East Meridian Codex' },
+  { id: 13, x: 520, y: 368, r: 22, kind: 'hearth_glow', label: 'East Candelabra Flame' },
+  { id: 14, x: 116, y: 468, r: 24, kind: 'glaze_pigment', label: 'West Celestial Globe' },
+  { id: 15, x: 301, y: 472, r: 24, kind: 'water_invert', label: 'Compass Rose Floor Star' },
+  { id: 16, x: 486, y: 468, r: 24, kind: 'count_delta', label: 'East Alchemist Amphorae' },
+  { id: 17, x: 301, y: 378, r: 22, kind: 'kiln_crack', label: 'Astrolabe Plinth Seal' },
 ];
 
-// CHAMBER I — CITRUS COURTYARD FOUNTAIN (Sculpted Moorish Colonnade, Ashlar Stone & Luminous Cascade)
 function paintChamberCourtyardMural(ctx, w, h, variantFlags, paletteShift) {
   const f = variantFlags || {};
-  fillLinearGradientRect(ctx, 0, 0, w, 134, [
-    [0, paletteShift === 1 ? '#0e2d3b' : '#123b4a'], [0.6, '#2b6e6c'], [1, '#e8be72'],
-  ]);
-  drawVolumetricShaft(ctx, 160, 32, 82, 260, 440, 172, 'rgba(255, 232, 166, 0.16)');
-  for (const [sx, sy] of [[68, 56], [206, 48], [394, 58], [534, 50]]) drawFourPointStar(ctx, sx, sy, 3.6, '#ffe588');
+  paintScenicSky(ctx, w, 300, paletteShift === 2 ? 'tuscan' : 'amalfi', 101 + (paletteShift || 0) * 13);
+  paintCanalWater(ctx, 0, 232, w, 132, '#2d7fb0', '#1d6294', '#164b78', [{ x: 196, w: 62, h: 92, col: '#fff0bc', alpha: 0.28 }, { x: 342, w: 78, h: 98, col: '#ffdf9e', alpha: 0.34 }], 112);
+  paintDistantHorizonRidge(ctx, w, 244, 198, '#386c8e', '#5688a8', 117);
+  paintCypressSpire(ctx, 212, 240, 32, 6, '#1f4e52', '#387a6a', 14);
+  paintCypressSpire(ctx, 392, 236, 36, 7, '#1f4e52', '#387a6a', 19);
 
-  fillLinearGradientRect(ctx, 0, 126, w, 268, [[0, '#eddab9'], [0.6, '#c2a27a'], [1, '#7c6046']]);
-  paintAshlarStonework(ctx, 0, 126, w, 268, 10, 10, 'rgba(42, 28, 22, 0.2)', 'rgba(255, 248, 228, 0.35)', 13);
-  fillLinearGradientRect(ctx, 0, 322, w, 68, [[0, '#1e586a'], [1, '#103242']]);
-  ctx.fillStyle = '#e8b343';
-  ctx.fillRect(0, 320, w, 3);
+  paintStuccoWall(ctx, 8, 146, 178, 250, { lit: '#faecd0', mid: '#e2c598', dark: '#a68662', sideW: 12, quoins: true, friezeCol: '#1b548a', friezeY: 16, seed: 121 });
+  paintTerracottaRoof(ctx, 4, 114, 188, 34, 0.38, 'slopeRight', 122);
+  paintStuccoWall(ctx, 416, 146, 178, 250, { lit: '#faecd0', mid: '#e2c598', dark: '#a68662', sideW: -12, quoins: true, friezeCol: '#1b548a', friezeY: 16, seed: 124 });
+  paintTerracottaRoof(ctx, 410, 114, 188, 34, 0.62, 'slopeLeft', 125);
+  paintStuccoWall(ctx, 186, 120, 230, 24, { lit: '#faf0d6', mid: '#d8be94', dark: '#947858', cornice: false });
+  drawBotanicalCluster(ctx, 236, 128, 44, 14, '#1b523e', '#2d7c58', '#5bb87e', 131);
+  drawBotanicalCluster(ctx, 366, 128, 44, 14, '#1b523e', '#2d7c58', '#5bb87e', 137);
 
-  fillLinearGradientRect(ctx, 0, 82, w, 46, [[0, '#db6842'], [0.55, '#a83c24'], [1, '#681e14']]);
-  for (let tx = 6; tx < w; tx += 22) {
-    ctx.strokeStyle = 'rgba(255, 228, 184, 0.44)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.arc(tx + 11, 122, 10, 0.15, Math.PI - 0.15);
-    ctx.stroke();
-  }
+  paintBirdSilhouette(ctx, 98, 120, 0.95, 'perchedGull');
+  if (!f.a0) paintBirdSilhouette(ctx, 126, 112, 0.78, 'gliding');
+  paintHangingLantern(ctx, 301, 162, 1.15, !f.a1, 20);
+  paintArchedWindow(ctx, 74, 182, 34, 48, { lit: true, shuttersOpen: true, flowerbox: true });
+  paintArchedWindow(ctx, 476, 182, 34, 48, { lit: !f.a2, shuttersOpen: !f.a2, shuttersClosed: Boolean(f.a2), flowerbox: !f.a2 });
+  paintStripedAwning(ctx, 36, 260, 134, 24, f.a3 ? '#b53430' : '#1b528c', '#f5e6c4', 7);
+  paintStripedAwning(ctx, 432, 260, 134, 24, '#df9a2b', '#f5e6c4', 7);
 
-  for (const ax of [112, 302, 488]) {
-    const bay = ctx.createRadialGradient(ax, 278, 12, ax, 278, 96);
-    bay.addColorStop(0, '#469c92');
-    bay.addColorStop(0.52, '#1b4f58');
-    bay.addColorStop(1, '#0c242e');
-    drawSculptedRelief(ctx, () => {
-      ctx.beginPath();
-      ctx.arc(ax, 212, 62, Math.PI, 0);
-      ctx.lineTo(ax + 62, 388);
-      ctx.lineTo(ax - 62, 388);
-      ctx.closePath();
-    }, bay, '#e4ae42', 10);
-  }
+  fillLinearGradientRect(ctx, 186, 336, 230, 20, [[0, '#f3e5c6'], [1, '#b69c78']]);
+  ctx.fillStyle = '#e5d2b0';
+  for (let bx = 200; bx <= 400; bx += 22) ctx.fillRect(bx - 3, 340, 6, 16);
+  fillLinearGradientRect(ctx, 0, 356, w, h - 356, [[0, '#e8d4b2'], [0.45, '#bfa27d'], [1, '#6c5644']]);
+  const segs = [];
+  for (let py = 376; py < h; py += 26) segs.push([0, py, w, py]);
+  for (let px = 40; px < w; px += 58) segs.push([px, 356, px + (px - 301) * 0.45, h]);
+  strokeSegs(ctx, segs, 'rgba(42,32,26,0.22)', 1);
 
-  if (!f.a0) paintRadialGlow(ctx, 112, 174, 38, 'rgba(255, 234, 128, 0.92)', 'rgba(255, 160, 42, 0)');
-  drawSculptedRelief(ctx, () => { drawRoundedRectPath(ctx, 102, 162, 20, 24, 7); }, f.a0 ? '#2b3e48' : '#ffe070', '#f0c456', 8);
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.arc(302, 184, 24, 0, Math.PI * 2); }, f.a1 ? '#20558c' : '#e0a236', '#fff2ce', 8);
-  fillStrokeCircle(ctx, 302, 184, f.a1 ? 9 : 13, '#fff2ce');
+  drawPottedCitrusTree(ctx, 112, 466, f.a6 ? 2 : 5, '#c85a32');
+  drawPottedCitrusTree(ctx, 486, 360, 4, f.a4 ? '#1e5896' : '#c85a32');
+  paintMajolicaAmphora(ctx, 484, 468, 15, 28, f.a7 ? '#c23a3c' : '#1d5692', '#ffd84d', true);
 
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.ellipse(488, 164, 13, 8, -0.2, 0, Math.PI * 2); }, f.a2 ? '#c93838' : '#35a688', '#fff4ce', 6);
-  fillStrokeCircle(ctx, 214, 256, 13, f.a6 ? '#c8423a' : '#24669c', '#ffd84d', 1.6);
-  fillStrokeCircle(ctx, 388, 256, 13, f.a7 ? '#24669c' : '#e8b343', '#fff4cc', 1.6);
-
-  fillLinearGradientRect(ctx, 0, 386, w, h - 386, [[0, '#846248'], [0.55, '#4c322a'], [1, '#221418']]);
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.ellipse(302, 448, 114, 44, 0, 0, Math.PI * 2); }, '#e8d7b8', '#fff4dc', 10);
-  ctx.fillStyle = f.a5 ? '#18323c' : '#2ea8ac';
-  ctx.beginPath();
-  ctx.ellipse(302, 442, 94, 32, 0, 0, Math.PI * 2);
-  ctx.fill();
+  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.ellipse(301, 462, 114, 38, 0, 0, Math.PI * 2); }, '#e8d6b4', '#fff5dc', 10);
+  const pg = ctx.createRadialGradient(301, 456, 8, 301, 460, 96);
+  pg.addColorStop(0, '#72e2dc'); pg.addColorStop(0.6, '#23848a'); pg.addColorStop(1, '#104454');
+  ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(301, 460, 96, 28, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e5d4b4'; ctx.fillRect(291, 404, 20, 56);
+  fillStrokeCircle(ctx, 301, 402, 13, '#f3e4c2', '#c89a48', 1.6);
   if (!f.a5) {
-    paintRadialGlow(ctx, 302, 434, 48, 'rgba(164, 248, 244, 0.58)', 'rgba(164, 248, 244, 0)');
-    ctx.strokeStyle = '#c4faf8';
-    ctx.lineWidth = 3.2;
-    ctx.beginPath();
-    ctx.moveTo(302, 206);
-    ctx.lineTo(302, 436);
-    ctx.stroke();
+    paintRadialGlow(ctx, 301, 400, 38, 'rgba(176,250,248,0.65)', 'rgba(84,210,218,0)');
+    ctx.strokeStyle = '#e2fcfc'; ctx.lineWidth = 3;
+    for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(301, 398); ctx.quadraticCurveTo(301 + d * 36, 372, 301 + d * 56, 456); ctx.stroke(); }
   }
-
-  drawSculptedCitrusUrn(ctx, 134, 388, f.a3 ? '#d43d3b' : '#ffe04d', 17);
-  if (!f.a4) drawSculptedCitrusUrn(ctx, 466, 388, '#e8762e', 43);
-  else drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.rect(444, 386, 44, 24); }, '#d9c5a2', '#fff2d4', 6);
   drawMajolicaWaveFrieze(ctx, w, h);
 }
 
-function drawSculptedCitrusUrn(ctx, cx, cy, fruitCol, seed) {
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(cx - 24, cy);
-    ctx.lineTo(cx + 24, cy);
-    ctx.lineTo(cx + 16, cy + 34);
-    ctx.lineTo(cx - 16, cy + 34);
-    ctx.closePath();
-  }, '#b84c2c', '#f0b868', 8);
-  ctx.strokeStyle = '#5c3822';
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy);
-  ctx.lineTo(cx, cy - 42);
-  ctx.stroke();
-  drawBotanicalCluster(ctx, cx, cy - 58, 42, 30, '#143e32', '#266d58', '#52b48c', seed);
-  for (const [fx, fy] of [[-16, -64], [12, -68], [-4, -46], [20, -52], [-22, -48]]) {
-    fillStrokeCircle(ctx, cx + fx, cy + fy, 5.8, fruitCol, 'rgba(255, 250, 224, 0.6)', 1);
-  }
+function drawPottedCitrusTree(ctx, cx, baseY, lemonCount, potCol) {
+  ctx.fillStyle = 'rgba(12,10,18,0.38)'; ctx.beginPath(); ctx.ellipse(cx, baseY + 12, 26, 7, 0, 0, Math.PI * 2); ctx.fill();
+  fillPoly(ctx, [[cx - 22, baseY - 22], [cx + 22, baseY - 22], [cx + 15, baseY + 10], [cx - 15, baseY + 10]], potCol);
+  ctx.fillStyle = '#e8b648'; ctx.fillRect(cx - 25, baseY - 26, 50, 6);
+  ctx.fillStyle = '#5c3a24'; ctx.fillRect(cx - 4, baseY - 62, 8, 40);
+  drawBotanicalCluster(ctx, cx, baseY - 72, 34, 26, '#154634', '#27724c', '#52ad6e', Math.round(cx + baseY));
+  [[-16, -78], [14, -80], [0, -64], [-18, -58], [16, -60]].slice(0, lemonCount).forEach(([dx, dy]) => fillStrokeCircle(ctx, cx + dx, baseY + dy, 4.5, '#ffe04d', '#b88212', 0.9));
 }
 
-// CHAMBER II — TERRACED OLIVE PRESS (Warm Tuscan Sunset, Ashlar Millhouse, Cypress Hills & Arched Creek)
 function paintChamberOliveMural(ctx, w, h, variantFlags, paletteShift) {
   const f = variantFlags || {};
-  fillLinearGradientRect(ctx, 0, 0, w, 268, [
-    [0, paletteShift === 1 ? '#1a284c' : '#223560'], [0.46, '#965036'], [0.82, '#e29246'], [1, '#f7cf7c'],
-  ]);
-  drawVolumetricShaft(ctx, 112, 98, 72, 240, 420, 180, 'rgba(255, 224, 134, 0.16)');
-  paintRadialGlow(ctx, 112, 112, 74, 'rgba(255, 226, 130, 0.56)', 'rgba(255, 180, 72, 0)');
-  fillStrokeCircle(ctx, 112, 112, 24, '#ffe178');
-  if (f.a0) fillStrokeCircle(ctx, 122, 108, 20, '#223560');
-
-  ctx.fillStyle = '#314f3e';
-  ctx.beginPath();
-  ctx.moveTo(0, 264);
-  ctx.bezierCurveTo(160, 188, 340, 206, w, 252);
-  ctx.lineTo(w, 420);
-  ctx.lineTo(0, 420);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#486d4f';
-  ctx.beginPath();
-  ctx.moveTo(0, 312);
-  ctx.bezierCurveTo(180, 264, 420, 278, w, 314);
-  ctx.lineTo(w, 420);
-  ctx.lineTo(0, 420);
-  ctx.closePath();
-  ctx.fill();
-
-  for (const [cx, cy] of [[38, 242], [68, 232], [96, 246], [534, 230], [564, 240]]) {
-    drawSculptedRelief(ctx, () => {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - 48);
-      ctx.quadraticCurveTo(cx + 10, cy - 12, cx + 6, cy + 12);
-      ctx.lineTo(cx - 6, cy + 12);
-      ctx.quadraticCurveTo(cx - 10, cy - 12, cx, cy - 48);
-    }, '#173a2c', 'rgba(128, 198, 152, 0.25)', 7);
+  paintScenicSky(ctx, w, 286, paletteShift === 2 ? 'amalfi' : 'tuscan', 202 + (paletteShift || 0) * 17);
+  paintDistantHorizonRidge(ctx, w, 294, 178, '#4a4c42', '#7a5c54', 209);
+  ctx.fillStyle = '#7e6050'; ctx.fillRect(0, 186, 224, 9);
+  for (let vx = 18; vx < 214; vx += 34) {
+    ctx.fillRect(vx - 4, 194, 8, 38);
+    ctx.beginPath(); ctx.arc(vx + 17, 206, 13, Math.PI, 0); ctx.lineTo(vx + 30, 194); ctx.lineTo(vx + 4, 194); ctx.closePath(); ctx.fill();
   }
+  ctx.fillStyle = '#345a40'; ctx.beginPath(); ctx.moveTo(0, 274); ctx.quadraticCurveTo(156, 224, 314, 264);
+  ctx.quadraticCurveTo(464, 224, w, 260); ctx.lineTo(w, 412); ctx.lineTo(0, 412); ctx.closePath(); ctx.fill();
+  for (const [cx, cy, ch] of [[42, 274, 72], [74, 268, 56], [134, 260, 62], [552, 268, 76], [580, 276, 58]]) paintCypressSpire(ctx, cx, cy, ch, 11, '#1a4232', '#3a7a56', cx);
 
-  // Ashlar Millhouse & Dovecote Tower
-  const millG = ctx.createLinearGradient(154, 176, 382, 368);
-  millG.addColorStop(0, '#f0dfc0');
-  millG.addColorStop(0.65, '#caa980');
-  millG.addColorStop(1, '#8c6f52');
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.rect(154, 176, 228, 192); }, millG, 'rgba(255, 246, 220, 0.42)', 12);
-  paintAshlarStonework(ctx, 154, 176, 228, 192, 9, 8, 'rgba(42, 28, 22, 0.22)', null, 22);
+  paintBirdSilhouette(ctx, 106, 112, 0.9, 'gliding');
+  if (!f.a0) paintBirdSilhouette(ctx, 134, 122, 0.72, 'gliding');
 
-  const roofG = ctx.createLinearGradient(142, 128, 394, 182);
-  roofG.addColorStop(0, '#df6b44');
-  roofG.addColorStop(1, '#7c2618');
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(140, 182);
-    ctx.lineTo(268, 124);
-    ctx.lineTo(396, 182);
-    ctx.closePath();
-  }, roofG, 'rgba(255, 226, 184, 0.45)', 10);
-
-  for (const wx of [174, 314]) {
-    paintRadialGlow(ctx, wx + 13, 260, 26, 'rgba(255, 214, 114, 0.45)', 'rgba(255, 168, 42, 0)');
-    ctx.fillStyle = '#f6bd4c';
-    drawRoundedRectPath(ctx, wx, 242, 26, 36, 8);
-    ctx.fill();
-  }
-  ctx.fillStyle = '#2c1718';
-  ctx.beginPath();
-  ctx.arc(244, 304, 24, Math.PI, 0);
-  ctx.lineTo(268, 368);
-  ctx.lineTo(220, 368);
-  ctx.closePath();
-  ctx.fill();
-
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.rect(420, 134, 98, 234); }, '#dfc9a4', 'rgba(255, 246, 220, 0.38)', 10);
-  paintAshlarStonework(ctx, 420, 134, 98, 234, 11, 4, 'rgba(42, 28, 22, 0.22)', null, 33);
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(412, 136);
-    ctx.lineTo(469, 94);
-    ctx.lineTo(526, 136);
-    ctx.closePath();
-  }, '#a83c26', 'rgba(255, 224, 184, 0.45)', 8);
-
+  paintStuccoWall(ctx, 194, 194, 194, 212, { lit: '#f4dfbe', mid: '#d6b084', dark: '#8c6448', sideW: 12, ashlarRows: 8, ashlarCols: 5, quoins: true, seed: 221 });
+  paintTerracottaRoof(ctx, 188, 146, 206, 50, 0.5, 'gable', 223);
+  paintStuccoWall(ctx, 294, 134, 18, 28, { lit: '#e4c29a', mid: '#ba8460', dark: '#724634', cornice: false });
   if (!f.a1) {
-    for (const dx of [456, 486]) drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.ellipse(dx, 136, 9, 5.5, 0, 0, Math.PI * 2); }, '#faf2e4', '#fff', 4);
+    ctx.fillStyle = 'rgba(255,236,204,0.55)'; ctx.beginPath(); ctx.arc(304, 126, 8, 0, Math.PI * 2); ctx.arc(315, 116, 10, 0, Math.PI * 2); ctx.arc(330, 108, 7, 0, Math.PI * 2); ctx.fill();
   }
-  if (!f.a2) paintRadialGlow(ctx, 244, 224, 32, 'rgba(255, 224, 120, 0.6)', 'rgba(255, 174, 52, 0)');
-  drawSculptedRelief(ctx, () => { drawRoundedRectPath(ctx, 226, 204, 36, 42, 16); }, f.a2 ? '#233c59' : '#ffcf56', '#f0c456', 6);
+  paintArchedWindow(ctx, 220, 222, 32, 46, { lit: !f.a3, shuttersOpen: !f.a3, shuttersClosed: Boolean(f.a3), flowerbox: true });
+  paintArchedWindow(ctx, 326, 222, 32, 46, { lit: true, balcony: true });
+  paintHangingLantern(ctx, 368, 250, 0.95, !f.a4, 14);
+  ctx.fillStyle = '#1b1216'; ctx.beginPath(); ctx.arc(272, 356, 30, Math.PI, 0); ctx.lineTo(302, 404); ctx.lineTo(242, 404); ctx.closePath(); ctx.fill();
+  paintRadialGlow(ctx, 272, 368, 32, 'rgba(255,178,76,0.42)', 'rgba(255,132,38,0)');
 
-  ctx.save();
-  ctx.translate(402, 278);
-  ctx.rotate(f.a3 ? 0.38 : 0);
-  ctx.strokeStyle = '#68381c';
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.arc(0, 0, 44, 0, Math.PI * 2);
-  ctx.stroke();
-  for (let i = 0; i < 8; i++) {
-    const a = (i * Math.PI) / 4;
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(a) * 44, Math.sin(a) * 44);
-    ctx.stroke();
-  }
-  fillStrokeCircle(ctx, 0, 0, 12, f.a3 ? '#c43438' : '#e8b343', '#fff4cc', 1.4);
-  ctx.restore();
+  paintStuccoWall(ctx, 456, 168, 86, 238, { lit: '#f2dec0', mid: '#cca880', dark: '#866248', sideW: -10, ashlarRows: 10, ashlarCols: 3, quoins: true, seed: 241 });
+  paintTerracottaRoof(ctx, 450, 136, 98, 34, 0.5, 'gable', 243);
+  if (!f.a2) { strokeSegs(ctx, [[498, 136, 498, 114], [486, 122, 510, 122]], '#ffd84d', 2); fillStrokeCircle(ctx, 498, 112, 3.5, '#ffe588'); }
+  paintHeraldicBanner(ctx, 498, 228, 38, 60, '#235e66', f.a5 ? 'crescent' : 'star');
 
-  drawSculptedVase(ctx, 118, 354, 18, 34, f.a4 ? '#2d8a68' : '#20558c', '#f2c14e');
-  drawSculptedVase(ctx, 74, 364, 14, 26, '#c85a32', '#f3e5c4');
+  const wx = 416, wy = 348, spokes = f.a7 ? 4 : 8, wSegs = [];
+  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.arc(wx, wy, 48, 0, Math.PI * 2); }, 'rgba(38,22,16,0.25)', '#6e3e22', 8);
+  ctx.strokeStyle = '#7c4826'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(wx, wy, 44, 0, Math.PI * 2); ctx.stroke();
+  for (let i = 0; i < spokes; i++) { const a = (i * Math.PI * 2) / spokes; wSegs.push([wx, wy, wx + Math.cos(a) * 44, wy + Math.sin(a) * 44]); }
+  strokeSegs(ctx, wSegs, '#7c4826', 3);
+  fillStrokeCircle(ctx, wx, wy, 9, '#e5b244', '#523214', 2);
 
-  fillLinearGradientRect(ctx, 0, 408, w, h - 408, [[0, '#2a7280'], [0.6, '#184b5c'], [1, '#0e2c3a']]);
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(0, 412);
-    ctx.quadraticCurveTo(300, 362, w, 412);
-    ctx.lineTo(w, 466);
-    ctx.quadraticCurveTo(300, 414, 0, 466);
-    ctx.closePath();
-  }, '#cbb490', 'rgba(255, 246, 220, 0.45)', 10);
-
-  if (!f.a5) {
-    paintRadialGlow(ctx, 312, 436, 28, 'rgba(255, 224, 118, 0.78)', 'rgba(255, 168, 42, 0)');
-    drawSculptedRelief(ctx, () => { drawRoundedRectPath(ctx, 302, 424, 20, 26, 6); }, '#ffe074', '#fff5cc', 6);
-  }
-  for (const jx of (f.a6 ? [496] : [468, 496, 524])) drawSculptedVase(ctx, jx, 414, 10, 18, '#cf6338', '#ffe078');
-  ctx.fillStyle = f.a7 ? 'rgba(20, 42, 68, 0.55)' : 'rgba(255, 214, 108, 0.52)';
-  ctx.fillRect(162, 476, 68, 12);
+  paintCanalWater(ctx, 0, 406, w, h - 406, '#225e74', '#16445c', '#0b2234', [
+    { x: 268, w: 46, h: 120, col: '#f5b452', alpha: 0.36 }, { x: 416, w: 54, h: 112, col: '#d47c44', alpha: 0.32 }, { x: 500, w: 36, h: 100, col: '#f2ca74', alpha: 0.28 },
+  ], 288);
+  fillLinearGradientRect(ctx, 0, 386, 206, 46, [[0, '#dec8a4'], [1, '#7c6248']]);
+  paintMajolicaAmphora(ctx, 74, 374, 12, 22, '#1f5a96', '#ffd84d', true);
+  paintMajolicaAmphora(ctx, 112, 378, 11, 20, '#c6542c', '#f5e6c4', true);
+  if (!f.a6) paintMajolicaAmphora(ctx, 148, 376, 10, 18, '#2b7e76', '#ffd84d', true);
+  if (!f.a8) { paintRadialGlow(ctx, 258, 468, 28, 'rgba(255,228,126,0.82)', 'rgba(255,168,42,0)'); fillStrokeCircle(ctx, 258, 468, 9, '#fff2b0', '#e5a832', 1.8); }
+  fillLinearGradientRect(ctx, 434, 444, w - 434, 52, [[0, '#ccb48e'], [1, '#68523e']]);
+  paintMajolicaAmphora(ctx, 496, 456, 14, 24, f.a9 ? '#c8343c' : '#268a82', '#ffd84d', true);
   drawMajolicaWaveFrieze(ctx, w, h);
 }
 
-// CHAMBER IV — PEACOCK CLOISTER SUNDIAL (Byzantine Plum-Indigo Arches, Sculpted Marble Sundial & Peacock)
 function paintChamberCloisterMural(ctx, w, h, variantFlags, paletteShift) {
   const f = variantFlags || {};
-  fillLinearGradientRect(ctx, 0, 0, w, 178, [
-    [0, paletteShift === 1 ? '#171338' : '#221646'], [0.58, '#4a386e'], [1, '#cc906a'],
-  ]);
-  drawVolumetricShaft(ctx, 302, 42, 74, 218, 460, 178, 'rgba(255, 226, 152, 0.16)');
-  for (const [sx, sy] of [[52, 54], [204, 48], [404, 56], [556, 50]]) drawFourPointStar(ctx, sx, sy, 3.4, '#ffdca0');
+  paintScenicSky(ctx, w, 340, paletteShift === 2 ? 'venetian' : 'moorish', 404 + (paletteShift || 0) * 19);
+  drawVolumetricShaft(ctx, 186, 20, 74, 124, 488, 148, 'rgba(176,244,232,0.16)');
+  drawVolumetricShaft(ctx, 432, 20, 68, 468, 488, 144, 'rgba(255,228,158,0.14)');
+  paintStuccoWall(ctx, 18, 92, 566, 282, { lit: '#efe0c2', mid: '#c6ad88', dark: '#7c644e', ashlarRows: 10, ashlarCols: 8, friezeCol: '#185462', friezeY: 16, seed: 411 });
 
-  fillLinearGradientRect(ctx, 0, 134, w, 254, [[0, '#e2cca8'], [0.6, '#b09172'], [1, '#6a5248']]);
-  paintAshlarStonework(ctx, 0, 134, w, 254, 10, 9, 'rgba(38, 24, 28, 0.22)', 'rgba(255, 244, 220, 0.32)', 44);
+  [112, 301, 490].forEach((ax, i) => {
+    const r = i === 1 ? 66 : 56, ay = 216;
+    ctx.fillStyle = makeLinGrad(ctx, ax, ay - r, ax, 374, [[0, '#0d2a3a'], [0.65, '#194d5c'], [1, '#0c202c']]);
+    ctx.beginPath(); ctx.arc(ax, ay, r, Math.PI * 0.85, Math.PI * 2.15); ctx.lineTo(ax + r * 0.86, 374); ctx.lineTo(ax - r * 0.86, 374); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#e5b244'; ctx.lineWidth = 2.6; ctx.stroke();
+    for (const d of [-1, 1]) {
+      ctx.fillStyle = '#f2e5c8'; ctx.fillRect(ax + d * (r * 0.86) - 4, ay + 24, 8, 134);
+      ctx.fillStyle = '#d4a246'; ctx.fillRect(ax + d * (r * 0.86) - 7, ay + 20, 14, 7);
+    }
+  });
 
-  for (const ax of [114, 302, 488]) {
-    const ag = ctx.createRadialGradient(ax, 276, 12, ax, 276, 88);
-    ag.addColorStop(0, '#5a7894');
-    ag.addColorStop(0.58, '#233252');
-    ag.addColorStop(1, '#101628');
-    drawSculptedRelief(ctx, () => {
-      ctx.beginPath();
-      ctx.arc(ax, 206, 62, Math.PI, 0);
-      ctx.lineTo(ax + 62, 386);
-      ctx.lineTo(ax - 62, 386);
-      ctx.closePath();
-    }, ag, '#d9a441', 10);
+  paintHangingLantern(ctx, 112, 134, 1.0, !f.a0, 18);
+  paintHangingLantern(ctx, 490, 134, 1.0, !f.a2, 18);
+  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.arc(301, 122, 20, 0, Math.PI * 2); }, '#184458', '#f0c456', 7);
+  if (!f.a1) drawFourPointStar(ctx, 301, 122, 12, '#ffe47a'); else fillStrokeCircle(ctx, 301, 122, 9, '#56e0cc', '#fff4be', 1.4);
+  paintHangingLantern(ctx, 112, 214, 1.05, !f.a3, 30);
+  if (!f.a4) drawFourPointStar(ctx, 301, 204, 14, '#ffd84d'); else { ctx.strokeStyle = '#6ec8c4'; ctx.lineWidth = 2.2; ctx.strokeRect(290, 193, 22, 22); }
+  if (!f.a5) paintHangingLantern(ctx, 490, 214, 1.05, true, 30);
+  paintHeraldicBanner(ctx, 212, 286, 34, 62, '#962834', f.a7 ? 'key' : 'star');
+  paintHeraldicBanner(ctx, 390, 286, 34, 62, '#1c4f7e', f.a8 ? 'amphora' : 'crown');
+  paintMajolicaAmphora(ctx, 64, 336, 12, 22, f.a6 ? '#c8343c' : '#26948a', '#ffd84d', true);
+  if (!f.a9) paintMajolicaAmphora(ctx, 538, 336, 12, 22, '#d48d2a', '#fff0c4', true);
 
-    drawSculptedRelief(ctx, () => {
-      ctx.beginPath();
-      ctx.arc(ax, 122, 34, Math.PI, 0);
-      ctx.lineTo(ax + 34, 156);
-      ctx.lineTo(ax - 34, 156);
-      ctx.closePath();
-    }, '#182b4c', '#e5b242', 6);
-  }
+  fillLinearGradientRect(ctx, 0, 374, w, h - 374, [[0, '#dfd0b4'], [0.35, '#a89278'], [1, '#4c3e36']]);
+  drawSculptedRelief(ctx, () => { drawRoundedRectPath(ctx, 62, 444, 478, 102, 22); }, '#f0e2c6', '#ffd84d', 9);
+  ctx.save(); drawRoundedRectPath(ctx, 72, 452, 458, 86, 16); ctx.clip();
+  paintCanalWater(ctx, 72, 452, 458, 86, '#1f6e78', '#144c5c', '#0a2836', [
+    { x: 112, w: 28, h: 72, col: '#ffd96e', alpha: 0.36 }, { x: 301, w: 46, h: 76, col: '#7ef2e2', alpha: 0.32 }, { x: 490, w: 28, h: 72, col: '#ffd96e', alpha: 0.36 },
+  ], 444);
+  ctx.restore();
 
-  fillStrokeCircle(ctx, 114, 122, 16, f.a0 ? '#36a88c' : '#ffd84d', '#fff4cc', 1.4);
-  if (!f.a1) paintRadialGlow(ctx, 302, 112, 34, 'rgba(255, 224, 120, 0.78)', 'rgba(255, 170, 42, 0)');
-  fillStrokeCircle(ctx, 302, 112, 15, f.a1 ? '#29334d' : '#ffdc6b', '#fff4cc', 1.4);
-  drawBotanicalCluster(ctx, 488, 124, 34, 18, '#46226e', f.a2 ? '#c93842' : '#8e5ad4', f.a2 ? '#f07474' : '#c698f8', 61);
-  fillStrokeCircle(ctx, 118, 246, 18, f.a3 ? '#c94538' : '#247882', '#ffd84d', 1.6);
-
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.rect(242, 272, 28, 112); }, '#efe2c6', '#fff5dc', 8);
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.rect(228, 264, 56, 10); }, '#e5b242', '#fff4cc', 6);
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(256, 264);
-    ctx.lineTo(f.a4 ? 232 : 282, 232);
-    ctx.lineTo(256, 246);
-    ctx.closePath();
-  }, '#d98f29', '#fff4cc', 5);
-
-  if (!f.a5) drawSculptedVase(ctx, 422, 262, 16, 32, '#287a78', '#ffd84d');
-  ctx.strokeStyle = '#d9a441';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(528, 184);
-  ctx.lineTo(528, 286);
-  ctx.stroke();
-  fillStrokeCircle(ctx, 528, 290, 12, '#ffd84d', '#fff4cc', 1.4);
-  if (!f.a6) fillStrokeCircle(ctx, 528, 262, 8, '#ffd84d', '#fff4cc', 1.2);
-
-  fillLinearGradientRect(ctx, 0, 384, w, h - 384, [[0, '#5a4146'], [0.6, '#34222c'], [1, '#18101a']]);
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.ellipse(276, 492, 146, 46, 0, 0, Math.PI * 2); }, '#1b5f70', '#e2c99e', 10);
-
-  // Sculpted Fanned-Tail Majolica Peacock
-  const px = 216;
-  const py = 398;
-  for (let i = 0; i < 9; i++) {
-    const ang = -Math.PI + 0.3 + (i * (Math.PI - 0.6)) / 8;
-    const fx = px - 36 + Math.cos(ang) * 62;
-    const fy = py - 8 + Math.sin(ang) * 56;
-    ctx.strokeStyle = f.a7 ? '#c84848' : '#2aa68d';
-    ctx.lineWidth = 7;
-    ctx.beginPath();
-    ctx.moveTo(px - 24, py - 4);
-    ctx.lineTo(fx, fy);
-    ctx.stroke();
-    fillStrokeCircle(ctx, fx, fy, 7.5, f.a7 ? '#ffdf6b' : '#21549c');
-    fillStrokeCircle(ctx, fx, fy, 3.2, '#ffe270');
-  }
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.ellipse(px + 20, py + 2, 24, 14, -0.1, 0, Math.PI * 2); }, '#1e589c', '#82c8f0', 7);
-  ctx.strokeStyle = '#1e589c';
-  ctx.lineWidth = 8;
-  ctx.beginPath();
-  ctx.moveTo(px + 38, py - 4);
-  ctx.quadraticCurveTo(px + 54, py - 24, px + 46, py - 38);
-  ctx.stroke();
-  fillStrokeCircle(ctx, px + 46, py - 38, 8, '#1e589c');
-  fillStrokeCircle(ctx, 344, 392, 13, f.a8 ? '#d64545' : '#ffd84d', '#fff4cc', 1.4);
-
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.ellipse(244, 492, 18, 8, 0, 0, Math.PI * 2); }, f.a9 ? '#70c4f0' : '#ff8f33', '#fff4cc', 5);
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(468, 444);
-    ctx.lineTo(486, 482);
-    ctx.lineTo(450, 482);
-    ctx.closePath();
-  }, f.a10 ? '#4d2b2b' : '#e6a83c', '#fff4cc', 6);
+  paintStuccoWall(ctx, 285, 380, 32, 62, { lit: '#f4e6c8', mid: '#ccb48c', dark: '#7c6448', cornice: false });
+  ctx.strokeStyle = '#ffd84d'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(301, 368, 22, 0, Math.PI * 2); ctx.stroke();
+  strokeSegs(ctx, [[301, 368, f.a11 ? 320 : 284, 352]], '#ffd84d', 2.6);
+  drawConservatoryPeacock(ctx, 146, 434, 1, Boolean(f.a10));
+  drawConservatoryPeacock(ctx, 458, 434, -1, Boolean(f.a12));
+  if (!f.a13) { fillStrokeCircle(ctx, 301, 504, 18, '#287a5c', '#56b888', 1.2); drawFourPointStar(ctx, 301, 502, 11, '#ff9eb4'); fillStrokeCircle(ctx, 301, 502, 3.8, '#ffe678'); }
   drawMajolicaWaveFrieze(ctx, w, h);
 }
 
-// CHAMBER VI — ASTRAL ASTROLABE DOME (Imperial Ultramarine Vault, Glowing Armillary Rings & Celestial Globes)
+function drawConservatoryPeacock(ctx, cx, cy, dir, tailFolded) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(dir, 1);
+  if (!tailFolded) {
+    for (let i = -3; i <= 3; i++) {
+      const a = -Math.PI * 0.56 + i * 0.22, ex = -14 + Math.cos(a) * 34, ey = -4 + Math.sin(a) * 34;
+      strokeSegs(ctx, [[-10, -2, ex, ey]], '#248c7e', 3.2);
+      fillStrokeCircle(ctx, ex, ey, 4.2, '#ffd84d', '#154472', 1.4);
+    }
+  }
+  ctx.fillStyle = '#1b5a96'; ctx.beginPath(); ctx.ellipse(0, 0, 14, 9, -0.18, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#1d68a6'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(10, -4); ctx.quadraticCurveTo(18, -14, 14, -22); ctx.stroke();
+  fillStrokeCircle(ctx, 14, -23, 4.5, '#2272b8');
+  fillPoly(ctx, [[18, -24], [24, -22], [18, -20]], '#ffd84d');
+  ctx.restore();
+}
+
 function paintChamberAstralMural(ctx, w, h, variantFlags, paletteShift) {
   const f = variantFlags || {};
-  const vault = ctx.createRadialGradient(301, 240, 24, 301, 240, 360);
-  vault.addColorStop(0, paletteShift === 1 ? '#293e8c' : '#244b94');
-  vault.addColorStop(0.6, '#14265a');
-  vault.addColorStop(1, '#09102a');
-  ctx.fillStyle = vault;
-  ctx.fillRect(0, 0, w, h);
+  paintScenicSky(ctx, w, 430, 'astral', 606 + (paletteShift || 0) * 31);
+  drawVolumetricShaft(ctx, 301, 20, 96, 301, 520, 268, 'rgba(255,224,134,0.14)');
+  ctx.strokeStyle = 'rgba(232,186,86,0.34)'; ctx.lineWidth = 1.6;
+  for (let r = 80; r <= 280; r += 58) { ctx.beginPath(); ctx.arc(301, 144, r, 0, Math.PI * 2); ctx.stroke(); }
+  const mSegs = [];
+  for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; mSegs.push([301, 94, 301 + Math.cos(a) * 320, 94 + Math.sin(a) * 320]); }
+  strokeSegs(ctx, mSegs, 'rgba(232,186,86,0.34)', 1.6);
 
-  drawVolumetricShaft(ctx, 301, 48, 92, 301, 430, 240, 'rgba(255, 224, 132, 0.14)');
-  ctx.strokeStyle = 'rgba(232, 182, 72, 0.42)';
-  ctx.lineWidth = 2;
-  for (const rx of [90, 180, 270]) {
-    ctx.beginPath();
-    ctx.ellipse(301, 410, rx, 340, 0, Math.PI, 0);
-    ctx.stroke();
+  paintRadialGlow(ctx, 301, 94, 42, f.a1 ? 'rgba(92,188,255,0.45)' : 'rgba(255,224,118,0.72)', 'rgba(255,180,56,0)');
+  fillStrokeCircle(ctx, 301, 94, 16, f.a1 ? '#1e4e82' : '#ffd84d', '#ffe888', 2);
+  drawFourPointStar(ctx, 301, 94, 10, '#fff7cc');
+
+  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.arc(110, 106, 18, 0, Math.PI * 2); }, '#142f62', '#e8b343', 7);
+  if (!f.a0) drawFourPointStar(ctx, 110, 106, 11, '#ffe588'); else fillStrokeCircle(ctx, 110, 106, 8, '#d9534f');
+  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.arc(492, 106, 18, 0, Math.PI * 2); }, '#142f62', '#e8b343', 7);
+  if (!f.a2) { ctx.fillStyle = '#fff0c2'; ctx.beginPath(); ctx.arc(490, 106, 10, 0.4, Math.PI * 2 - 0.4); ctx.arc(496, 105, 8, Math.PI * 2 - 0.6, 0.6, true); ctx.closePath(); ctx.fill(); }
+  else drawFourPointStar(ctx, 492, 106, 11, '#58e2cc');
+
+  paintStuccoWall(ctx, 146, 232, 310, 184, { lit: '#364d74', mid: '#213458', dark: '#12203b', ashlarRows: 6, ashlarCols: 6, friezeCol: '#c68e32', friezeY: 12, seed: 615 });
+  ctx.fillStyle = '#0d1934'; ctx.beginPath(); ctx.arc(301, 298, 96, Math.PI, 0); ctx.lineTo(397, 416); ctx.lineTo(205, 416); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#d4a246'; ctx.lineWidth = 2.4; ctx.stroke();
+
+  paintStuccoWall(ctx, 18, 152, 128, 264, { lit: '#d8cbb4', mid: '#928680', dark: '#46424c', quoins: true, friezeCol: '#1b477c', friezeY: 16, seed: 611 });
+  paintStuccoWall(ctx, 456, 152, 128, 264, { lit: '#d8cbb4', mid: '#928680', dark: '#46424c', quoins: true, friezeCol: '#1b477c', friezeY: 16, seed: 613 });
+  paintArchedWindow(ctx, 64, 174, 44, 82, { lit: !f.a3, pointed: true, balcony: true });
+  paintArchedWindow(ctx, 494, 174, 44, 82, { lit: !f.a6, pointed: true, balcony: true });
+
+  ctx.save(); ctx.translate(301, 268);
+  for (const [rx, ry, rot, col] of [[116, 42, -0.22, '#e8b644'], [92, 54, 0.34, '#64c6c4'], [62, 62, 0, '#ffd84d']]) {
+    ctx.save(); ctx.rotate(rot); ctx.strokeStyle = col; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
   }
-  for (const [sx, sy] of [[54, 152], [148, 146], [462, 152], [546, 166], [301, 66]]) {
-    drawFourPointStar(ctx, sx, sy, 3.6, '#ffe588');
-  }
-
-  fillStrokeCircle(ctx, 96, 112, 12, f.a0 ? '#68d4cf' : '#ffe16b');
-  if (!f.a0) {
-    ctx.strokeStyle = 'rgba(255, 224, 118, 0.72)';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(96, 112);
-    ctx.lineTo(54, 136);
-    ctx.stroke();
-  }
-  for (const [sx, sy] of (f.a1 ? [[204, 98], [224, 108]] : [[198, 94], [214, 102], [230, 92], [216, 118]])) {
-    drawFourPointStar(ctx, sx, sy, 6.2, '#ffd84d');
-  }
-  fillStrokeCircle(ctx, 392, 104, 16, f.a2 ? '#1f4978' : '#ffd966', '#e8b343', 2);
-  fillStrokeCircle(ctx, 508, 112, 16, '#f5ebd2');
-  if (f.a3) fillStrokeCircle(ctx, 516, 108, 14, '#14265a');
-
-  fillStrokeCircle(ctx, 96, 216, 20, f.a4 ? '#b83c42' : '#267880', '#ffd84d', 2);
-  fillStrokeCircle(ctx, 506, 216, 20, f.a6 ? '#267880' : '#b83c42', '#ffd84d', 2);
-
-  ctx.save();
-  ctx.translate(302, 266);
-  paintRadialGlow(ctx, 0, 0, 134, 'rgba(255, 212, 92, 0.28)', 'rgba(255, 212, 92, 0)');
-  ctx.strokeStyle = '#e8b343';
-  ctx.lineWidth = 7;
-  ctx.beginPath();
-  ctx.arc(0, 0, 118, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.save();
-  ctx.rotate(f.a5 ? -0.42 : 0.42);
-  ctx.strokeStyle = '#ffd84d';
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 110, 44, 0, 0, Math.PI * 2);
-  ctx.stroke();
+  paintRadialGlow(ctx, 0, 0, 44, f.a8 ? 'rgba(92,176,255,0.6)' : 'rgba(255,224,112,0.85)', 'rgba(255,168,42,0)');
+  fillStrokeCircle(ctx, 0, 0, 22, f.a8 ? '#1d4d88' : '#ffd44d', '#fff4be', 2.4);
   ctx.restore();
 
-  ctx.strokeStyle = f.a7 ? '#cc4144' : '#38b5a6';
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 128, 30, 0.18, 0, Math.PI * 2);
-  ctx.stroke();
+  fillStrokeCircle(ctx, 196, 186, 13, f.a4 ? '#d9484e' : '#3296c8', '#ffe47a', 2);
+  fillStrokeCircle(ctx, 406, 186, 13, f.a5 ? '#36a888' : '#d85444', '#ffe47a', 2);
+  strokeSegs(ctx, [[128, 304, 162, f.a7 ? 296 : 272]], '#e8b648', 5);
+  if (!f.a9) { ctx.strokeStyle = '#ffd84d'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(458, 288, 18, Math.PI * 0.2, Math.PI * 0.9); ctx.lineTo(458, 288); ctx.closePath(); ctx.stroke(); }
 
-  const sunC = ctx.createRadialGradient(0, 0, 4, 0, 0, 28);
-  sunC.addColorStop(0, f.a10 ? '#5b72a8' : '#fff8c8');
-  sunC.addColorStop(1, f.a10 ? '#18244a' : '#e68c22');
-  fillStrokeCircle(ctx, 0, 0, 26, sunC, '#ffd84d', 1.8);
-  ctx.restore();
+  paintHangingLantern(ctx, 82, 368, 0.9, !f.a10, 14);
+  paintHangingLantern(ctx, 520, 368, 0.9, !f.a13, 14);
+  paintHeraldicBanner(ctx, 208, 340, 32, 54, '#1b477c', f.a11 ? 'key' : 'star');
+  paintHeraldicBanner(ctx, 394, 340, 32, 54, '#922a34', f.a12 ? 'crescent' : 'crown');
+  paintStuccoWall(ctx, 266, 352, 70, 68, { lit: '#efe2c6', mid: '#c6ad88', dark: '#786048', cornice: true });
+  if (!f.a17) drawFourPointStar(ctx, 301, 384, 13, '#ffd84d'); else fillStrokeCircle(ctx, 301, 384, 9, '#b83838', '#ffe47a', 1.6);
 
-  if (!f.a8) {
-    ctx.strokeStyle = '#e8b343';
-    ctx.lineWidth = 8;
-    ctx.beginPath();
-    ctx.moveTo(404, 314);
-    ctx.lineTo(458, 272);
-    ctx.stroke();
-  }
-
-  fillLinearGradientRect(ctx, 0, 416, w, h - 416, [[0, '#2a2a48'], [1, '#121226']]);
-  ctx.strokeStyle = '#d9a441';
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  ctx.moveTo(0, 416);
-  ctx.lineTo(w, 416);
-  ctx.stroke();
-
-  drawCelestialGlobePedestal(ctx, 98, 378, f.a9 ? '#c85038' : '#2a8c8c');
-  drawCelestialGlobePedestal(ctx, 506, 378, f.a11 ? '#2a8c8c' : '#d9982e');
-  if (!f.a12) drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.rect(160, 456, 36, 22); }, '#f3e5c4', '#ffd84d', 6);
-  fillStrokeCircle(ctx, 302, 492, 24, f.a13 ? '#265c9c' : '#ffd84d', '#f5ebd2', 2);
-
-  if (!f.a14) {
-    drawSculptedVase(ctx, 432, 472, 13, 22, '#2a8c8c', '#ffd84d');
-  } else {
-    drawSculptedRelief(ctx, () => {
-      ctx.beginPath();
-      ctx.moveTo(420, 454);
-      ctx.lineTo(444, 454);
-      ctx.lineTo(420, 484);
-      ctx.lineTo(444, 484);
-      ctx.closePath();
-    }, '#ffd84d', '#fff5cc', 6);
-  }
+  fillLinearGradientRect(ctx, 0, 416, w, h - 416, [[0, '#2a3c5c'], [0.45, '#192640'], [1, '#0c1324']]);
+  ctx.strokeStyle = '#d4a246'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(301, 492, 118, 42, 0, 0, Math.PI * 2); ctx.stroke();
+  drawFourPointStar(ctx, 301, 492, f.a15 ? 20 : 34, f.a15 ? '#66c8e8' : '#ffd84d');
+  ctx.fillStyle = '#785228'; ctx.fillRect(108, 488, 16, 26);
+  fillStrokeCircle(ctx, 116, 468, 22, f.a14 ? '#c2463c' : '#26729c', '#ffd84d', 2.4);
+  paintMajolicaAmphora(ctx, 470, 476, 12, 22, '#1f5a96', '#ffd84d', true);
+  if (!f.a16) paintMajolicaAmphora(ctx, 502, 480, 11, 20, '#d98e2a', '#fff0c4', true);
   drawMajolicaWaveFrieze(ctx, w, h);
-}
-
-function drawCelestialGlobePedestal(ctx, cx, cy, col) {
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.rect(cx - 14, cy + 16, 28, 32); }, '#dfd0b4', '#fff5dc', 6);
-  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.arc(cx, cy - 6, 20, 0, Math.PI * 2); }, col, '#ffd84d', 8);
-  ctx.strokeStyle = '#ffd84d';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(cx, cy - 6, 23, -0.5, Math.PI + 0.5);
-  ctx.stroke();
 }

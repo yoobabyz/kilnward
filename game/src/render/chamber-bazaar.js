@@ -1,399 +1,186 @@
-// Sculpted 2.5D Majolica Bas-Relief: Chamber V — Alhambra Kiln Atrium & Lusterware Vault (14 Anomalies).
-// Shot 2 Late-Hunt Showcase (11/14 FOUND · 3 REMAIN): Deep Jade-Indigo Moorish Aqueduct Courtyard,
-// Monumental Domed Master Kiln Hearth, Pierced Brass Lamps, Sculpted Master Ceramist & Star Mosaic Pool!
+// Shot 2 Late-Hunt Masterwork — Chamber V: Caldera Ceramicist's Grand Bazaar (16-flaw pool; 15 active).
+// Crimson-violet volcanic twilight harbor bazaar: distant caldera & aqueduct, terraced pottery pavilions,
+// beehive master kiln hearth, artisan ceramic stalls & moored lateen spice felucca.
 
 const BAZAAR_ANOMALIES = [
-  { id: 0, x: 96, y: 112, r: 24, kind: 'hearth_glow', label: 'West Pierced Brass Lamp' },
-  { id: 1, x: 224, y: 116, r: 24, kind: 'motif_swap', label: 'Aqueduct Compass Disc' },
-  { id: 2, x: 378, y: 116, r: 24, kind: 'count_delta', label: 'Kiln Dome Finial Crest' },
-  { id: 3, x: 512, y: 112, r: 24, kind: 'hearth_glow', label: 'East Pierced Brass Lamp' },
-  { id: 4, x: 92, y: 224, r: 24, kind: 'motif_swap', label: 'West Mashrabiya Oculi' },
-  { id: 5, x: 218, y: 230, r: 24, kind: 'tile_crest', label: 'Left Arch Spandrel Star' },
-  { id: 6, x: 384, y: 230, r: 24, kind: 'glaze_pigment', label: 'Right Arch Spandrel Seal' },
-  { id: 7, x: 512, y: 224, r: 24, kind: 'kiln_crack', label: 'East Lattice Shutter' },
-  { id: 8, x: 94, y: 342, r: 24, kind: 'motif_swap', label: 'West Guild Tile Crest' },
-  { id: 9, x: 301, y: 326, r: 24, kind: 'hearth_glow', label: 'Master Kiln Hearth Door' },
-  { id: 10, x: 512, y: 342, r: 24, kind: 'motif_swap', label: 'East Guild Tile Crest' },
-  { id: 11, x: 114, y: 454, r: 26, kind: 'glaze_pigment', label: 'Pedestal Luster Amphora' },
-  { id: 12, x: 278, y: 454, r: 26, kind: 'pose_tilt', label: 'Master Ceramist Charger' },
-  { id: 13, x: 472, y: 466, r: 26, kind: 'water_invert', label: 'Alhambra Star Fountain' },
+  { id: 0, x: 96, y: 120, r: 22, kind: 'hearth_glow', label: 'Aqueduct Watchfire Brazier' },
+  { id: 1, x: 214, y: 112, r: 22, kind: 'motif_swap', label: 'Twilight Crescent Sky' },
+  { id: 2, x: 404, y: 108, r: 22, kind: 'fauna_swap', label: 'Caldera Ridge Gulls' },
+  { id: 3, x: 516, y: 122, r: 22, kind: 'motif_swap', label: 'East Dome Spire Pennant' },
+  { id: 4, x: 78, y: 222, r: 22, kind: 'hearth_glow', label: 'West Arcade Lattice Window' },
+  { id: 5, x: 162, y: 244, r: 22, kind: 'prop_omit', label: 'Bazaar Hanging Brass Lamp' },
+  { id: 6, x: 254, y: 196, r: 22, kind: 'kiln_crack', label: 'Kiln Chimney Ember Plume' },
+  { id: 7, x: 348, y: 198, r: 22, kind: 'tile_crest', label: 'Kiln Dome Brass Finial' },
+  { id: 8, x: 446, y: 244, r: 22, kind: 'hearth_glow', label: 'East Hanging Brass Lamp' },
+  { id: 9, x: 526, y: 224, r: 22, kind: 'shutter_state', label: 'Gallery Balcony Shutters' },
+  { id: 10, x: 301, y: 318, r: 24, kind: 'hearth_glow', label: 'Master Kiln Furnace Hearth' },
+  { id: 11, x: 526, y: 332, r: 24, kind: 'motif_swap', label: 'East Guild Tapestry Crest' },
+  { id: 12, x: 104, y: 448, r: 26, kind: 'glaze_pigment', label: 'Market Stall Glaze Amphora' },
+  { id: 13, x: 274, y: 454, r: 26, kind: 'pose_tilt', label: 'Master Ceramist Platter' },
+  { id: 14, x: 474, y: 486, r: 28, kind: 'sail_heraldry', label: 'Spice Felucca Sail & Lamp' },
+  { id: 15, x: 184, y: 338, r: 22, kind: 'count_delta', label: 'West Awning Spice Jars' },
 ];
 
 function paintChamberBazaarMural(ctx, w, h, variantFlags, paletteShift) {
   const f = variantFlags || {};
+  paintScenicSky(ctx, w, 290, paletteShift === 2 ? 'moorish' : 'bazaar', 502 + (paletteShift || 0) * 23);
+  drawVolumetricShaft(ctx, 134, 24, 72, 74, 490, 152, 'rgba(255,214,134,0.16)');
+  drawVolumetricShaft(ctx, 456, 24, 64, 412, 482, 146, 'rgba(255,162,108,0.14)');
+  fillPoly(ctx, [[0, 266], [132, 208], [278, 144], [324, 144], [448, 212], [w, 248], [w, 300], [0, 300]], '#361c34');
+  paintRadialGlow(ctx, 301, 142, 46, 'rgba(255,128,56,0.42)', 'rgba(255,92,36,0)');
+  drawCalderaAqueduct(ctx, w, Boolean(f.a0));
 
-  // 1. Deep Luminous Moroccan Emerald-Indigo Courtyard Vault Sky
-  fillLinearGradientRect(ctx, 0, 0, w, h, [
-    [0, paletteShift === 1 ? '#0a202c' : '#0d2836'],
-    [0.44, '#154654'],
-    [0.74, '#1c585c'],
-    [1, '#0e242c'],
-  ]);
-
-  // Volumetric Golden Moonlight Shafts slanting across the courtyard tiles
-  drawVolumetricShaft(ctx, 136, 36, 68, 72, 480, 152, 'rgba(255, 228, 156, 0.21)');
-  drawVolumetricShaft(ctx, 456, 36, 64, 396, 474, 146, 'rgba(148, 240, 232, 0.15)');
-
-  const sRng = new SeededRng(502);
-  for (let i = 0; i < 28; i++) {
-    fillStrokeCircle(ctx, sRng.range(24, w - 24), sRng.range(58, 210), sRng.range(1.1, 2.5), 'rgba(255, 236, 178, 0.34)');
-  }
-
-  // 2. Twin Flanking Azulejo Colonnade Pavilions (West & East)
-  drawAlhambraColonnadeTower(ctx, 16, 166, 156, 266, '#2e8482', '#3d6e78', f.a4, f.a8, true);
-  drawAlhambraColonnadeTower(ctx, 430, 166, 156, 266, '#2b7a78', '#356674', f.a7, f.a10, false);
-
-  // 3. MONUMENTAL DOMED BRICK-AND-GOLD MASTER CERAMIC KILN HEARTH (Center Hero, x: 186..416, y: 158..424)
-  drawMonumentalMasterKiln(ctx, 301, 294, f);
-
-  // 4. HANGING PIERCED BRASS LAMPS & UPPER MEDALLIONS (ANOMALIES #0, #1, #2, #3)
-  drawPiercedBrassLamp(ctx, 96, 112, Boolean(f.a0));
-  drawPiercedBrassLamp(ctx, 512, 112, Boolean(f.a3));
-
-  // ANOMALY #1 (224, 116): Suspended Ceramic Compass Astrolabe (Gold Crescent vs Emerald Star)
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.arc(224, 116, 19, 0, Math.PI * 2);
-  }, '#15344a', '#f0c456', 8);
   if (!f.a1) {
-    ctx.fillStyle = '#ffe588';
-    ctx.beginPath();
-    ctx.arc(222, 116, 10, 0.4, Math.PI * 2 - 0.4);
-    ctx.arc(227, 115, 8, Math.PI * 2 - 0.6, 0.6, true);
-    ctx.closePath();
-    ctx.fill();
-  } else {
-    drawFourPointStar(ctx, 224, 116, 12, '#5ce6d0');
+    ctx.fillStyle = '#fff0c2'; ctx.beginPath(); ctx.arc(212, 112, 11, 0.42, Math.PI * 2 - 0.42);
+    ctx.arc(218, 110, 9, Math.PI * 2 - 0.6, 0.6, true); ctx.closePath(); ctx.fill();
+  } else drawFourPointStar(ctx, 214, 112, 11, '#ffe47a');
+
+  paintBirdSilhouette(ctx, 394, 104, 0.9, 'gliding');
+  if (!f.a2) paintBirdSilhouette(ctx, 420, 114, 0.72, 'gliding');
+
+  drawBazaarMasterKilnHearth(ctx, f);
+  drawWestBazaarHouse(ctx, f);
+  drawEastBazaarGallery(ctx, f);
+  paintHangingLantern(ctx, 162, 244, 1.05, !f.a5, 28);
+  paintHangingLantern(ctx, 446, 244, 1.05, !f.a8, 28);
+  drawBazaarQuayAndHarbor(ctx, w, h, f);
+  drawBazaarPotteryStall(ctx, 104, 456, Boolean(f.a12));
+
+  paintIllustratedArtisan(ctx, 250, 488, 1.0, {
+    robeCol: '#1f4e78', mantleCol: '#9e3828', turban: true, facing: 1, armLowered: Boolean(f.a13), vesselCol: f.a13 ? '#b84228' : '#26a89c',
+  });
+  if (!f.a13) {
+    paintRadialGlow(ctx, 276, 442, 22, 'rgba(255,224,118,0.56)', 'rgba(255,168,42,0)');
+    fillStrokeCircle(ctx, 276, 442, 11, '#26948a', '#ffd84d', 2.2);
+    drawFourPointStar(ctx, 276, 442, 6.5, '#fff3b8');
   }
-
-  // ANOMALY #2 (378, 116): Turret Dome Finial Crest (Golden Sunburst vs Ruby Lozenge)
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.arc(378, 116, 18, 0, Math.PI * 2);
-  }, '#204a56', '#f0c456', 8);
-  if (!f.a2) {
-    drawFourPointStar(ctx, 378, 116, 11.5, '#ffe066');
-  } else {
-    ctx.fillStyle = '#e04f52';
-    ctx.beginPath();
-    ctx.moveTo(378, 104);
-    ctx.lineTo(389, 116);
-    ctx.lineTo(378, 128);
-    ctx.lineTo(367, 116);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  // 5. CHECKERED MARBLE ATRIUM TERRACE & MOSAIC REFLECTION BAY (y: 416..582)
-  fillLinearGradientRect(ctx, 0, 418, w, 46, [[0, '#d8c4a2'], [1, '#7c654d']]);
-  fillLinearGradientRect(ctx, 0, 464, w, h - 464, [[0, '#2a5860'], [0.48, '#193b46'], [1, '#0c1f28']]);
-  for (let i = 0; i < 6; i++) {
-    const ax = 50 + i * 100;
-    ctx.fillStyle = 'rgba(10, 22, 30, 0.34)';
-    ctx.beginPath();
-    ctx.arc(ax, 514, 38, Math.PI, 0);
-    ctx.lineTo(ax + 38, 578);
-    ctx.lineTo(ax - 38, 578);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  // 6. THREE UNFOUND HERO FOCAL SUBJECTS ON SHOT 2 (CRYSTAL CLEAR & FAIR!):
-  // ANOMALY #11 (114, 454 — INSIDE COBALT PRISM ZONE!): Tall Turquoise Lusterware Amphora vs Crimson Pomegranate Urn!
-  drawPedestalLusterAmphora(ctx, 114, 456, Boolean(f.a11));
-
-  // ANOMALY #12 (278, 454 — UNFOUND!): Sculpted Master Ceramist holding Raised Emerald Luster Plate vs Lowered Ruby Ewer!
-  drawAtriumMasterCeramist(ctx, 232, 448, Boolean(f.a12));
-
-  // ANOMALY #13 (472, 466 — UNFOUND!): Alhambra Star Fountain Pool (Sparkling Twin Water Arcs vs Dry Marble + Golden Crane!)
-  drawAlhambraStarFountain(ctx, 472, 472, Boolean(f.a13));
-
+  drawCalderaSpiceFelucca(ctx, 474, 502, Boolean(f.a14));
   drawMajolicaWaveFrieze(ctx, w, h);
 }
 
-function drawAlhambraColonnadeTower(ctx, x, y, w, h, domeCol, stoneCol, topVariant, bannerVariant, isWest) {
-  const cx = x + w * 0.5;
-  const dg = ctx.createLinearGradient(x, y - 34, x + w, y + 18);
-  dg.addColorStop(0, '#6ed4c6');
-  dg.addColorStop(0.55, domeCol);
-  dg.addColorStop(1, '#12393d');
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.arc(cx, y + 18, w * 0.48, Math.PI, 0);
-    ctx.closePath();
-  }, dg, 'rgba(220, 250, 242, 0.46)', 10);
-
-  const wg = ctx.createLinearGradient(x, y + 16, x + w, y + 16);
-  wg.addColorStop(0, '#5a8a92');
-  wg.addColorStop(0.55, stoneCol);
-  wg.addColorStop(1, '#1e3e4a');
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.rect(x, y + 16, w, h - 16);
-  }, wg, 'rgba(224, 248, 244, 0.32)', 12);
-  paintAshlarStonework(ctx, x, y + 16, w, h - 16, 11, 5, 'rgba(12, 24, 34, 0.28)', 'rgba(218, 248, 244, 0.25)', isWest ? 101 : 202);
-
-  // Illuminated arched mashrabiya alcove window
-  const winX = isWest ? x + 112 : x + 20;
-  paintRadialGlow(ctx, winX + 12, y + 66, 26, 'rgba(255, 224, 126, 0.42)', 'rgba(255, 168, 42, 0)');
-  ctx.fillStyle = '#f8d274';
-  drawRoundedRectPath(ctx, winX, y + 48, 24, 34, 10);
-  ctx.fill();
-
-  // Upper Mosaic Oculi Window (ANOMALY #4 west, #7 east)
-  const ox = isWest ? x + 74 : x + 82;
-  const oy = y + 56;
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.arc(ox, oy, 20, 0, Math.PI * 2);
-  }, topVariant ? '#1b2c3b' : '#f4c65c', '#e8b343', 7);
-  if (!topVariant) {
-    ctx.strokeStyle = '#6c4218';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(ox, oy - 18);
-    ctx.lineTo(ox, oy + 18);
-    ctx.moveTo(ox - 18, oy);
-    ctx.lineTo(ox + 18, oy);
-    ctx.stroke();
+function drawCalderaAqueduct(ctx, w, brazierOff) {
+  ctx.fillStyle = '#5c3c48'; ctx.fillRect(0, 134, w, 12);
+  ctx.fillStyle = '#4e313d';
+  for (let x = 22; x < w; x += 48) {
+    ctx.fillRect(x - 6, 144, 12, 42);
+    ctx.beginPath(); ctx.arc(x + 24, 162, 18, Math.PI, 0); ctx.lineTo(x + 42, 144); ctx.lineTo(x + 6, 144); ctx.closePath(); ctx.fill();
   }
-
-  // Guild Azulejo Tapestry Crest (ANOMALY #8 west Pomegranate vs Diamond; #10 east Amphora vs Crossed Keys)
-  const bx = isWest ? x + 28 : x + 48;
-  const by = y + 144;
-  const bw = isWest ? 96 : 68;
-  const bh = isWest ? 54 : 74;
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(bx, by);
-    ctx.lineTo(bx + bw, by);
-    ctx.lineTo(bx + bw, by + bh);
-    ctx.lineTo(bx + bw * 0.5, by + bh + 12);
-    ctx.lineTo(bx, by + bh);
-    ctx.closePath();
-  }, '#8c2832', '#f0c456', 8);
-
-  const mcx = bx + bw * 0.5;
-  const mcy = by + bh * 0.52;
-  ctx.strokeStyle = '#faf0d4';
-  ctx.lineWidth = 2.4;
-  if (isWest) {
-    if (!bannerVariant) {
-      fillStrokeCircle(ctx, mcx, mcy + 2, 11, '#e8b343', '#fff5cc', 1.4);
-      ctx.fillStyle = '#8c2832';
-      ctx.fillRect(mcx - 3, mcy - 12, 6, 4);
-    } else {
-      ctx.beginPath();
-      ctx.moveTo(mcx - 13, mcy);
-      ctx.lineTo(mcx, mcy - 13);
-      ctx.lineTo(mcx + 13, mcy);
-      ctx.lineTo(mcx, mcy + 13);
-      ctx.closePath();
-      ctx.stroke();
-    }
-  } else {
-    if (!bannerVariant) {
-      drawSculptedVase(ctx, mcx, mcy + 2, 9, 16, '#ffd84d', '#faf0d4');
-    } else {
-      ctx.beginPath();
-      ctx.arc(mcx, mcy - 8, 7, 0, Math.PI * 2);
-      ctx.moveTo(mcx, mcy - 1);
-      ctx.lineTo(mcx, mcy + 18);
-      ctx.moveTo(mcx, mcy + 9);
-      ctx.lineTo(mcx + 9, mcy + 9);
-      ctx.stroke();
-    }
+  fillPoly(ctx, [[86, 124], [106, 124], [101, 134], [91, 134]], '#2a1c22');
+  if (!brazierOff) {
+    paintRadialGlow(ctx, 96, 116, 26, 'rgba(255,214,96,0.85)', 'rgba(255,108,32,0)');
+    ctx.fillStyle = '#ff9836'; ctx.beginPath(); ctx.moveTo(89, 124); ctx.quadraticCurveTo(96, 104, 103, 124); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.moveTo(92, 124); ctx.quadraticCurveTo(96, 112, 100, 124); ctx.closePath(); ctx.fill();
   }
 }
 
-function drawMonumentalMasterKiln(ctx, cx, cy, f) {
-  // Arched Moorish Glazed-Tile Dome Backdrop behind Master Beehive Kiln
-  const shellG = ctx.createRadialGradient(cx, cy - 10, 14, cx, cy, 122);
-  shellG.addColorStop(0, '#6ed8cc');
-  shellG.addColorStop(0.55, '#2b8682');
-  shellG.addColorStop(1, '#123e44');
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.arc(cx, cy + 46, 110, Math.PI, 0);
-    ctx.closePath();
-  }, shellG, 'rgba(218, 252, 244, 0.45)', 12);
-
-  // Sculpted Terracotta & Brass Beehive Ceramic Kiln Vault (with glowing arched firing tiers!)
-  const kilnG = ctx.createLinearGradient(cx - 72, cy - 68, cx + 72, cy + 84);
-  kilnG.addColorStop(0, '#e39054');
-  kilnG.addColorStop(0.5, '#b64f2c');
-  kilnG.addColorStop(1, '#5c2016');
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(cx - 72, cy + 84);
-    ctx.bezierCurveTo(cx - 74, cy - 24, cx - 38, cy - 78, cx, cy - 82);
-    ctx.bezierCurveTo(cx + 38, cy - 78, cx + 74, cy - 24, cx + 72, cy + 84);
-    ctx.closePath();
-  }, kilnG, '#f0c456', 12);
-
-  // Brass kiln tension bands strapping the beehive kiln
-  ctx.strokeStyle = '#e8b343';
-  ctx.lineWidth = 3;
-  for (const by of [cy - 34, cy + 4, cy + 42]) {
-    const bw = by < cy ? 52 : 68;
-    ctx.beginPath();
-    ctx.moveTo(cx - bw, by);
-    ctx.quadraticCurveTo(cx, by + 6, cx + bw, by);
-    ctx.stroke();
+function drawBazaarMasterKilnHearth(ctx, f) {
+  const cx = 301;
+  paintStuccoWall(ctx, 198, 224, 206, 178, { lit: '#e4caa6', mid: '#ba926c', dark: '#7c5842', ashlarRows: 8, ashlarCols: 6, friezeCol: '#1f5464', friezeY: 14, seed: 512 });
+  paintStuccoWall(ctx, 244, 188, 20, 40, { lit: '#d89262', mid: '#a85c38', dark: '#622e1e', cornice: false });
+  if (!f.a6) {
+    paintRadialGlow(ctx, 254, 182, 22, 'rgba(255,168,72,0.62)', 'rgba(255,118,42,0)');
+    ctx.fillStyle = 'rgba(248,212,178,0.56)'; ctx.beginPath(); ctx.arc(254, 176, 9, 0, Math.PI * 2); ctx.arc(262, 166, 7, 0, Math.PI * 2); ctx.fill();
   }
+  paintStuccoWall(ctx, 338, 188, 20, 40, { lit: '#d89262', mid: '#a85c38', dark: '#622e1e', cornice: false });
+  if (!f.a7) {
+    fillPoly(ctx, [[336, 188], [348, 170], [360, 188]], '#e5b242'); fillStrokeCircle(ctx, 348, 168, 3, '#fff0a8');
+  } else { ctx.fillStyle = '#3d4c5c'; ctx.fillRect(336, 184, 24, 5); }
 
-  // Twin side lusterware display alcoves flanking the kiln
-  for (const [ax, col] of [[cx - 90, '#2a8482'], [cx + 90, '#205896']]) {
-    drawSculptedVase(ctx, ax, cy + 56, 11, 22, col, '#ffd84d');
-  }
-
-  // Stone Kiln Hearth Plinth
-  fillLinearGradientRect(ctx, cx - 98, cy + 68, 196, 60, [[0, '#d8c4a2'], [1, '#7a624a']]);
-  paintAshlarStonework(ctx, cx - 98, cy + 68, 196, 60, 3, 6, 'rgba(38, 24, 20, 0.25)', null, 55);
-
-  // ANOMALY #5 (218, 230) & #6 (384, 230): Spandrel Glaze Medallions
-  fillStrokeCircle(ctx, 218, 230, 15, f.a5 ? '#d44248' : '#f2c14e', '#fff2c4', 1.6);
-  fillStrokeCircle(ctx, 384, 230, 15, f.a6 ? '#9654d4' : '#3ad4b2', '#fff2c4', 1.6);
-
-  // ANOMALY #9 (301, 326): Arched Master Kiln Hearth Door — Blazing Molten Gold Fire vs Cooled Cobalt Ash!
-  const doorDark = Boolean(f.a9);
-  if (!doorDark) paintRadialGlow(ctx, cx, 326, 44, 'rgba(255, 224, 112, 0.88)', 'rgba(255, 118, 32, 0)');
   drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.arc(cx, 324, 22, Math.PI, 0);
-    ctx.lineTo(cx + 22, 356);
-    ctx.lineTo(cx - 22, 356);
-    ctx.closePath();
-  }, doorDark ? '#24344d' : '#ffcf52', '#ffe68c', 8);
+    ctx.beginPath(); ctx.moveTo(cx - 64, 366); ctx.bezierCurveTo(cx - 64, 244, cx - 32, 212, cx, 212);
+    ctx.bezierCurveTo(cx + 32, 212, cx + 64, 244, cx + 64, 366); ctx.closePath();
+  }, makeLinGrad(ctx, cx - 64, 214, cx + 68, 356, [[0, '#e87e42'], [0.5, '#b64a24'], [1, '#581e16']]), 'rgba(255,224,168,0.45)', 12);
+
+  ctx.strokeStyle = '#e6b244'; ctx.lineWidth = 2.6;
+  for (const [ry, rw] of [[254, 48], [292, 58], [332, 62]]) {
+    ctx.beginPath(); ctx.moveTo(cx - rw, ry); ctx.quadraticCurveTo(cx, ry + 7, cx + rw, ry); ctx.stroke();
+  }
+  const hot = !f.a10;
+  if (hot) paintRadialGlow(ctx, cx, 326, 48, 'rgba(255,214,96,0.78)', 'rgba(255,118,32,0)');
+  ctx.fillStyle = hot ? '#ffca4d' : '#1b2636';
+  ctx.beginPath(); ctx.arc(cx, 320, 22, Math.PI, 0); ctx.lineTo(cx + 22, 362); ctx.lineTo(cx - 22, 362); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#e8b343'; ctx.lineWidth = 2.4; ctx.stroke();
+  if (hot) {
+    ctx.fillStyle = '#fff8cf'; ctx.beginPath(); ctx.moveTo(cx - 12, 360); ctx.quadraticCurveTo(cx, 308, cx + 12, 360); ctx.closePath(); ctx.fill();
+  } else strokeSegs(ctx, [[cx, 300, cx, 362], [cx - 22, 332, cx + 22, 332]], '#6c7c8e', 1.8);
+  paintMajolicaAmphora(ctx, 218, 364, 10, 18, '#237c78', '#ffd84d', true);
+  paintMajolicaAmphora(ctx, 384, 364, 10, 18, '#1f5490', '#ffd84d', true);
 }
 
-function drawPiercedBrassLamp(ctx, cx, cy, isRoseVariant) {
-  ctx.strokeStyle = '#d9a441';
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(cx, 54);
-  ctx.lineTo(cx, cy - 16);
-  ctx.stroke();
-  const col = isRoseVariant ? '#ff7c94' : '#8ef5e4';
-  paintRadialGlow(ctx, cx, cy, 32, col, 'rgba(100, 220, 210, 0)');
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, 15, 0, Math.PI * 2);
-  }, col, '#fff4ce', 8);
+function drawWestBazaarHouse(ctx, f) {
+  paintStuccoWall(ctx, 12, 184, 148, 218, { lit: '#f2d8b4', mid: '#d1a278', dark: '#8c6048', sideW: 10, ashlarRows: 8, ashlarCols: 4, quoins: true, friezeCol: '#a6342e', friezeY: 16, seed: 521 });
+  paintTerracottaRoof(ctx, 8, 152, 156, 34, 0.45, 'hip', 523);
+  paintArchedWindow(ctx, 62, 206, 32, 46, { lit: !f.a4, pointed: true, balcony: true, flowerbox: true });
+  paintStripedAwning(ctx, 18, 294, 134, 24, '#b8342e', '#f2cf7e', 8);
+  for (const jx of (f.a15 ? [42, 126] : [42, 84, 126])) paintMajolicaAmphora(ctx, jx, 336, 6.5, 11, '#267e78', '#ffe078', false);
+  ctx.fillStyle = '#1b1116'; ctx.beginPath(); ctx.arc(84, 370, 32, Math.PI, 0); ctx.lineTo(116, 402); ctx.lineTo(52, 402); ctx.closePath(); ctx.fill();
+  paintRadialGlow(ctx, 84, 380, 36, 'rgba(255,178,72,0.36)', 'rgba(242,124,38,0)');
 }
 
-function drawPedestalLusterAmphora(ctx, cx, cy, isCrimsonVariant) {
-  // ANOMALY #11 (114, 454 — INSIDE COBALT PRISM ZONE!): Sculpted Marble Pedestal + Turquoise Gold-Capped Amphora vs Crimson Vase!
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.rect(cx - 20, cy + 12, 40, 34);
-  }, '#dfd0b4', 'rgba(255, 248, 224, 0.5)', 8);
-  paintRadialGlow(ctx, cx, cy - 12, 34, isCrimsonVariant ? 'rgba(255, 114, 128, 0.45)' : 'rgba(110, 242, 232, 0.48)', 'rgba(0,0,0,0)');
-  drawSculptedVase(ctx, cx, cy - 10, 22, 38, isCrimsonVariant ? '#c4343c' : '#289c98', '#ffd84d');
-  if (!isCrimsonVariant) {
-    // Tall pointed gilded finial lid on Master Plate
-    ctx.fillStyle = '#ffe070';
-    ctx.beginPath();
-    ctx.moveTo(cx - 10, cy - 42);
-    ctx.lineTo(cx, cy - 60);
-    ctx.lineTo(cx + 10, cy - 42);
-    ctx.closePath();
-    ctx.fill();
-  }
+function drawEastBazaarGallery(ctx, f) {
+  drawSculptedRelief(ctx, () => { ctx.beginPath(); ctx.arc(516, 184, 62, Math.PI, 0); ctx.closePath(); },
+    makeLinGrad(ctx, 456, 114, 578, 182, [[0, '#6ec8ba'], [0.55, '#2b7a78'], [1, '#10363c']]), 'rgba(220,250,240,0.44)', 10);
+  strokeSegs(ctx, [[516, 122, 516, 98]], '#ffd84d', 2.2);
+  fillPoly(ctx, [[516, 100], [542, 108], [516, 116]], f.a3 ? '#d94240' : '#2ab8a4');
+  paintStuccoWall(ctx, 444, 184, 148, 218, { lit: '#f0d8b6', mid: '#c69e7c', dark: '#825c48', sideW: -10, ashlarRows: 8, ashlarCols: 4, quoins: true, friezeCol: '#20587c', friezeY: 14, seed: 541 });
+  paintArchedWindow(ctx, 510, 206, 32, 44, { lit: !f.a9, pointed: true, shuttersOpen: !f.a9, shuttersClosed: Boolean(f.a9), balcony: true });
+  paintHeraldicBanner(ctx, 526, 294, 42, 68, '#962834', f.a11 ? 'amphora' : 'crown');
 }
 
-function drawAtriumMasterCeramist(ctx, cx, cy, isLoweredRuby) {
+function drawBazaarQuayAndHarbor(ctx, w, h, f) {
+  fillLinearGradientRect(ctx, 0, 400, w, 44, [[0, '#e0caa6'], [0.65, '#a88c6c'], [1, '#685442']]);
+  fillLinearGradientRect(ctx, 0, 444, 374, h - 444, [[0, '#5a4942'], [0.5, '#3b302e'], [1, '#221b1d']]);
+  const segs = [];
+  for (let py = 458; py < h; py += 22) segs.push([0, py, 368, py]);
+  for (let px = 36; px < 360; px += 46) segs.push([px, 444, px - 28, h]);
+  strokeSegs(ctx, segs, 'rgba(255,236,198,0.14)', 1);
+  paintCanalWater(ctx, 346, 444, w - 346, h - 444, '#1b4a62', '#13354c', '#091a2a', [
+    { x: 416, w: 34, h: 98, col: '#f2a84a', alpha: 0.34 },
+    { x: 492, w: 48, h: 112, col: f.a14 ? '#6e849c' : '#ffcf66', alpha: 0.36 },
+    { x: 556, w: 28, h: 92, col: '#d96e42', alpha: 0.28 },
+  ], 588);
+  fillLinearGradientRect(ctx, 342, 434, 14, h - 434, [[0, '#d8c2a0'], [0.6, '#8c745a'], [1, '#3d3028']], true);
+  paintMooringPole(ctx, 366, 432, 498, '#b8322c', true);
+}
+
+function drawBazaarPotteryStall(ctx, cx, cy, rubyVariant) {
+  drawSculptedRelief(ctx, () => { drawRoundedRectPath(ctx, cx - 56, cy + 16, 112, 34, 4); }, '#5a3622', '#c89a56', 8);
+  ctx.fillStyle = '#1b477c'; ctx.fillRect(cx - 50, cy + 18, 100, 16);
+  ctx.fillStyle = '#e5b242'; ctx.fillRect(cx - 50, cy + 32, 100, 3);
+  paintMajolicaAmphora(ctx, cx - 32, cy + 4, 9, 17, '#1d5894', '#ffd84d', true);
+  paintMajolicaAmphora(ctx, cx + 34, cy + 6, 8.5, 15, '#d48d2a', '#fff0c4', true);
+  paintMajolicaAmphora(ctx, cx, cy - 4, 15, 28, rubyVariant ? '#c8343c' : '#26a094', '#ffd84d', true);
+  if (!rubyVariant) paintMajolicaAmphora(ctx, cx + 18, cy + 8, 6.5, 12, '#e6b242', '#fff4be', false);
+}
+
+function drawCalderaSpiceFelucca(ctx, cx, cy, plainSailVariant) {
   ctx.save();
-  ctx.fillStyle = 'rgba(8, 14, 20, 0.48)';
-  ctx.beginPath();
-  ctx.ellipse(cx, cy + 42, 26, 7, 0, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillStyle = 'rgba(6,14,24,0.48)'; ctx.beginPath(); ctx.ellipse(cx, cy + 24, 72, 11, 0, 0, Math.PI * 2); ctx.fill();
+  strokeSegs(ctx, [[cx - 8, cy + 4, cx - 2, cy - 66], [cx - 44, cy - 12, cx + 38, cy - 70]], '#5a321a', 3.2);
+  strokeSegs(ctx, [[cx - 2, cy - 64, cx - 48, cy - 8], [cx - 2, cy - 64, cx + 52, cy - 10]], 'rgba(240,212,164,0.55)', 1.1);
 
-  const robeG = ctx.createLinearGradient(cx - 20, cy - 16, cx + 22, cy + 40);
-  robeG.addColorStop(0, '#2c5c94');
-  robeG.addColorStop(0.55, '#193b68');
-  robeG.addColorStop(1, '#0d1e3c');
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.moveTo(cx - 22, cy + 38);
-    ctx.bezierCurveTo(cx - 22, cy + 2, cx - 14, cy - 16, cx, cy - 18);
-    ctx.bezierCurveTo(cx + 16, cy - 16, cx + 22, cy + 4, cx + 20, cy + 38);
-    ctx.closePath();
-  }, robeG, 'rgba(220, 238, 255, 0.44)', 10);
+  const sailPath = () => {
+    ctx.beginPath(); ctx.moveTo(cx - 40, cy - 12); ctx.quadraticCurveTo(cx - 2, cy - 52, cx + 36, cy - 68);
+    ctx.quadraticCurveTo(cx + 24, cy - 26, cx + 28, cy - 6); ctx.quadraticCurveTo(cx - 6, cy - 8, cx - 40, cy - 12); ctx.closePath();
+  };
+  drawSculptedRelief(ctx, sailPath, makeLinGrad(ctx, cx - 38, cy - 64, cx + 34, cy - 6,
+    [[0, plainSailVariant ? '#f2e5cb' : '#f7d586'], [0.55, plainSailVariant ? '#cbb48e' : '#de9836'], [1, plainSailVariant ? '#846d50' : '#964c1e']]), 'rgba(255,248,224,0.52)', 8);
 
-  ctx.fillStyle = '#e8b343';
-  ctx.fillRect(cx - 16, cy + 12, 32, 5);
-  ctx.fillStyle = '#246c68';
-  ctx.beginPath();
-  ctx.ellipse(cx, cy - 11, 16, 7, 0, 0, Math.PI * 2);
-  ctx.fill();
-  fillStrokeCircle(ctx, cx, cy - 26, 10, '#e6b892', 'rgba(255, 245, 220, 0.45)', 1);
-  ctx.fillStyle = '#4a3228';
-  ctx.beginPath();
-  ctx.arc(cx + 2, cy - 21, 7.2, 0.15, Math.PI - 0.1);
-  ctx.fill();
-  // Sculpted Moorish layered cream-and-gold velvet turban
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.ellipse(cx - 1, cy - 35, 14, 7.5, -0.14, 0, Math.PI * 2);
-  }, '#f5ebd2', '#e8b343', 6);
-  ctx.strokeStyle = '#d49a34';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(cx - 11, cy - 35);
-  ctx.quadraticCurveTo(cx, cy - 31, cx + 10, cy - 36);
-  ctx.stroke();
-
-  // ANOMALY #12 (278, 454 — UNFOUND!): Raised Glowing Turquoise Lusterware Charger vs Lowered Ruby Ewer!
-  const ex = cx + 44;
-  const ey = isLoweredRuby ? cy + 14 : cy - 16;
-  ctx.strokeStyle = '#2c5c94';
-  ctx.lineWidth = 5;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(cx + 12, cy - 4);
-  ctx.lineTo(ex - 6, ey);
-  ctx.stroke();
-
-  if (!isLoweredRuby) {
-    paintRadialGlow(ctx, ex, ey, 26, 'rgba(110, 250, 236, 0.88)', 'rgba(52, 210, 200, 0)');
-    fillStrokeCircle(ctx, ex, ey, 12, '#4ce8d4', '#ffd84d', 2);
+  if (!plainSailVariant) {
+    ctx.save(); sailPath(); ctx.clip();
+    ctx.fillStyle = '#a42c34'; ctx.fillRect(cx - 44, cy - 25, 90, 9);
+    ctx.fillStyle = '#1a497e'; ctx.fillRect(cx - 44, cy - 45, 90, 7);
+    ctx.restore();
+    drawFourPointStar(ctx, cx + 2, cy - 33, 9.5, '#ffe880');
   } else {
-    paintRadialGlow(ctx, ex, ey, 26, 'rgba(255, 98, 114, 0.88)', 'rgba(220, 42, 62, 0)');
-    drawSculptedVase(ctx, ex, ey, 9, 16, '#d63e4a', '#ffd84d');
+    strokeSegs(ctx, [[cx - 12, cy - 36, cx - 8, cy - 10], [cx + 8, cy - 50, cx + 12, cy - 8]], 'rgba(92,72,52,0.34)', 1);
   }
+
+  drawSculptedRelief(ctx, () => {
+    ctx.beginPath(); ctx.moveTo(cx - 60, cy - 8); ctx.quadraticCurveTo(cx - 44, cy + 5, cx, cy + 5);
+    ctx.quadraticCurveTo(cx + 46, cy + 5, cx + 64, cy - 12); ctx.quadraticCurveTo(cx + 48, cy + 20, cx + 20, cy + 19);
+    ctx.lineTo(cx - 26, cy + 19); ctx.quadraticCurveTo(cx - 52, cy + 17, cx - 60, cy - 8); ctx.closePath();
+  }, makeLinGrad(ctx, cx, cy - 6, cx, cy + 20, [[0, '#8a4224'], [0.55, '#461e16'], [1, '#1a0b0c']]), '#e8b343', 9);
+  paintHangingLantern(ctx, cx + 46, cy - 18, 0.86, !plainSailVariant, 10);
   ctx.restore();
-}
-
-function drawAlhambraStarFountain(ctx, cx, cy, isDryVariant) {
-  // ANOMALY #13 (472, 466 — UNFOUND!): Octagonal Alhambra Mosaic Fountain (Sparkling Water Jets vs Dry Pool + Gold Bird!)
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.ellipse(cx, cy + 18, 62, 22, 0, 0, Math.PI * 2);
-  }, '#dfd0b4', 'rgba(255, 248, 224, 0.5)', 9);
-  ctx.fillStyle = isDryVariant ? '#222632' : '#26949c';
-  ctx.beginPath();
-  ctx.ellipse(cx, cy + 14, 50, 15, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  drawSculptedRelief(ctx, () => {
-    ctx.beginPath();
-    ctx.rect(cx - 10, cy - 22, 20, 36);
-  }, '#cbb694', 'rgba(255, 248, 224, 0.45)', 6);
-
-  if (!isDryVariant) {
-    paintRadialGlow(ctx, cx, cy - 12, 34, 'rgba(148, 248, 246, 0.65)', 'rgba(64, 198, 204, 0)');
-    ctx.strokeStyle = '#c8faf8';
-    ctx.lineWidth = 2.6;
-    for (const dir of [-1, 1]) {
-      ctx.beginPath();
-      ctx.moveTo(cx + dir * 6, cy - 22);
-      ctx.quadraticCurveTo(cx + dir * 28, cy - 30, cx + dir * 34, cy + 12);
-      ctx.stroke();
-    }
-    fillStrokeCircle(ctx, cx, cy - 26, 9, '#ffd84d', '#fff4cc', 1.4);
-  } else {
-    // Perched crimson-gold finial bowl on dry marble basin
-    fillStrokeCircle(ctx, cx, cy - 28, 12, '#c84244', '#ffd84d', 1.8);
-  }
 }
