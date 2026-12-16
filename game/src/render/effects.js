@@ -91,41 +91,45 @@ function drawKintsugiWeldingArc(ctx, lx, ly, rx, ry, calloutText, strength, anch
   if (s <= 0.02) return;
   ctx.save();
   const midX = (lx + rx) * 0.5;
-  const peakY = Math.max(78, Math.min(ly, ry) - 110);
-  const cp1x = lx + (rx - lx) * 0.25;
-  const cp2x = lx + (rx - lx) * 0.75;
+  // Route gracefully beneath lower focal targets or above upper targets so architecture stays unobstructed
+  const curveDown = Math.min(ly, ry) > 330;
+  const ctrlY = curveDown ? Math.min(608, Math.max(ly, ry) + 128) : Math.max(96, Math.min(ly, ry) - 96);
+  const cp1x = lx + (rx - lx) * 0.28;
+  const cp2x = lx + (rx - lx) * 0.72;
 
   ctx.save();
   ctx.shadowColor = 'rgba(255, 206, 64, 0.9)';
   ctx.shadowBlur = 16;
   ctx.strokeStyle = `rgba(255, 198, 66, ${(0.52 * s).toFixed(3)})`;
-  ctx.lineWidth = 6;
+  ctx.lineWidth = 5.5;
   ctx.beginPath();
   ctx.moveTo(lx, ly);
-  ctx.bezierCurveTo(cp1x, peakY, cp2x, peakY, rx, ry);
+  ctx.bezierCurveTo(cp1x, ctrlY, cp2x, ctrlY, rx, ry);
   ctx.stroke();
   ctx.strokeStyle = `rgba(255, 249, 208, ${(0.96 * s).toFixed(3)})`;
-  ctx.lineWidth = 2.1;
+  ctx.lineWidth = 2;
+  ctx.setLineDash([12, 6]);
   ctx.stroke();
+  ctx.setLineDash([]);
   ctx.restore();
 
   for (let i = 1; i <= 5; i++) {
     const t = i / 6;
     const u = 1 - t;
     const bx = u * u * u * lx + 3 * u * u * t * cp1x + 3 * u * t * t * cp2x + t * t * t * rx;
-    const by = u * u * u * ly + 3 * u * u * t * peakY + 3 * u * t * t * peakY + t * t * t * ry;
-    fillStrokeCircle(ctx, bx, by, i === 3 ? 3.8 : 2.5, '#fff6be');
+    const by = u * u * u * ly + 3 * u * u * t * ctrlY + 3 * u * t * t * ctrlY + t * t * t * ry;
+    fillStrokeCircle(ctx, bx, by, i === 3 ? 4 : 2.6, '#fff6be');
   }
 
   if (calloutText) {
     const bx = typeof anchorCenterX === 'number' ? anchorCenterX : midX;
-    const by = Math.max(82, peakY + 26);
+    const by = 126;
     ctx.font = 'bold 14px "Trebuchet MS", Georgia, sans-serif';
-    const bw = ctx.measureText(calloutText).width + 26;
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.82)';
+    const bw = Math.max(280, ctx.measureText(calloutText).width + 32);
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
     ctx.shadowBlur = 14;
-    ctx.fillStyle = 'rgba(20, 12, 13, 0.95)';
-    drawRoundedRectPath(ctx, bx - bw * 0.5, by - 14, bw, 28, 14);
+    ctx.fillStyle = 'rgba(20, 12, 13, 0.96)';
+    drawRoundedRectPath(ctx, bx - bw * 0.5, by - 21, bw, 42, 10);
     ctx.fill();
     ctx.shadowColor = 'transparent';
     ctx.strokeStyle = '#ffd84d';
@@ -134,7 +138,10 @@ function drawKintsugiWeldingArc(ctx, lx, ly, rx, ry, calloutText, strength, anch
     ctx.fillStyle = '#ffe57a';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(calloutText, bx, by + 0.5);
+    ctx.fillText(calloutText, bx, by - 6);
+    ctx.fillStyle = '#e8d4ad';
+    ctx.font = 'bold 11px "Trebuchet MS", monospace';
+    ctx.fillText('KINTSUGI SEAL WELDED · KILN DAMPER LIFTED +8s', bx, by + 11);
   }
   ctx.restore();
 }
@@ -179,7 +186,7 @@ function drawCobaltGlazePrism(ctx, cx, cy, radius, timeSec, alpha) {
     ctx.restore();
   }
 
-  const pillY = cy < 420 ? (r + 14) : (-r - 14);
+  const pillY = cy < 555 ? (r + 14) : (-r - 14);
   ctx.fillStyle = `rgba(12, 26, 46, ${(0.94 * a).toFixed(3)})`;
   drawRoundedRectPath(ctx, -66, pillY - 10, 132, 20, 10);
   ctx.fill();

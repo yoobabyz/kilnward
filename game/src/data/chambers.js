@@ -24,9 +24,9 @@ const KILN_MODES = [
 const KILN_CHAMBERS = [
   { id: 0, roman: 'I', title: 'Citrus Courtyard Fountain', tier: 'APPRENTICE', diffCount: 5, baseSeconds: 95, biome: 'courtyard', accent: '#59b88b', murals: ['Lemon Loggia Dawn', 'Lion-Spout Basin', 'Pomegranate Cloister', 'Terracotta Wellhead', 'Apricot Archway'] },
   { id: 1, roman: 'II', title: 'Terraced Olive Press', tier: 'JOURNEYMAN', diffCount: 7, baseSeconds: 105, biome: 'olive', accent: '#e2a83c', murals: ['Millwheel Courtyard', 'Cypress Ridge Press', 'Dovecote Harvest', 'Creek Bridge Amphorae', 'Golden Oil Vats'] },
-  { id: 2, roman: 'III', title: 'Spice Caravel Pier', tier: 'ARTISAN', diffCount: 9, baseSeconds: 115, biome: 'caravel', accent: '#4ea1e0', murals: ['Adriatic Breakwater', 'Saffron Lateen Quay', 'Lighthouse Guild Pier', 'Tidal Spice Mooring', 'Crescent Harbor Bell'] },
+  { id: 2, roman: 'III', title: 'Venetian Majolica Canal', tier: 'ARTISAN', diffCount: 9, baseSeconds: 115, biome: 'caravel', accent: '#4ea1e0', murals: ['Adriatic Breakwater', 'Canal Belltower', 'Pottery Loggia Quay', 'Gilded Gondola Arch', 'Lion-Spout Wharf'] },
   { id: 3, roman: 'IV', title: 'Peacock Cloister Sundial', tier: 'MASTER', diffCount: 11, baseSeconds: 125, biome: 'cloister', accent: '#4dc9b8', murals: ['Byzantine Wisteria Walk', 'Marble Gnomon Terrace', 'Plumage Pavilion', 'Koi Spandrel Pool', 'Trefoil Bell Gallery'] },
-  { id: 4, roman: 'V', title: 'Volcanic Amphora Bazaar', tier: 'GRANDMASTER', diffCount: 14, baseSeconds: 135, biome: 'bazaar', accent: '#f06a38', murals: ['Caldera Viaduct Market', 'Master Potter Night Stall', 'Saffron Rug Arcade', 'Star-Lamp Kiln Square', 'Obsidian Ewer Row'] },
+  { id: 4, roman: 'V', title: 'Alhambra Kiln Atrium', tier: 'GRANDMASTER', diffCount: 14, baseSeconds: 135, biome: 'bazaar', accent: '#f06a38', murals: ['Aqueduct Brass Vault', 'Beehive Master Hearth', 'Lusterware Gallery', 'Star Mosaic Fountain', 'Turquoise Dome Hall'] },
   { id: 5, roman: 'VI', title: 'Astral Astrolabe Dome', tier: 'LAUREATE', diffCount: 15, baseSeconds: 145, biome: 'astral', accent: '#d9b44a', murals: ['Armillary Vault North', 'Zodiac Meridian Ring', 'Comet Gallery Balcony', 'Celestial Globe Rotunda', 'Imperial Solstice Crown'] },
 ];
 

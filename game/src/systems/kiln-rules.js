@@ -352,7 +352,7 @@ class KilnGameEngine {
   applyShotPreset(shotName, seed) {
     const s = Number(seed) || 103;
     if (shotName === 'cover') {
-      this.startMural(12, 'master', 0); // Chamber III Mural 13 Spice Caravel Pier (9 diffs)
+      this.startMural(12, 'master', 0); // Chamber III Mural 13 Venetian Majolica Canal (9 diffs)
       this.foundOrder = [0, 1, 2, 3];
       this.foundSet = new Set(this.foundOrder);
       this.stokedActive = true;
@@ -364,19 +364,19 @@ class KilnGameEngine {
       this.timeSec = 1.4;
       this.freshWeld = {
         anomId: 3,
-        progress: 0.88,
-        calloutText: 'DRAFT ×4 · +480 · VENT -120°C',
+        progress: 0.9,
+        calloutText: 'STOKED DRAFT ×4 · +540 · VENT -120°C',
       };
       this.screen = 'play';
       return true;
     }
 
     if (shotName === 'late') {
-      // Shot 2: Chamber V Volcanic Amphora Bazaar — 11 / 14 FOUND · 3 REMAIN (proves fun past 10 finds!)
+      // Shot 2: Chamber V Alhambra Kiln Atrium — 11 / 14 FOUND · 3 REMAIN (proves fun past 10 finds!)
       this.startMural(21, 'master', 0); // Mural 22/30
       this.bannerMode = true;
-      this.bannerText = 'STOKED DRAFT ×5 · 11 OF 14 WELDED · OVERFIRE CRITICAL!';
-      this.bannerSub = 'COBALT PRISM FOCUSED ON EAST AMPHORA BAY  ·  1 THERMAL BLISTER PENALTY';
+      this.bannerText = 'STOKED DRAFT ×5 · 11 OF 14 WELDED · DAMPER CLOSING!';
+      this.bannerSub = 'COBALT PRISM FOCUSED ON WEST AMPHORA BAY  ·  1 THERMAL BLISTER PENALTY';
       this.foundOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
       this.foundSet = new Set(this.foundOrder);
       this.stokedActive = true;
@@ -387,19 +387,19 @@ class KilnGameEngine {
       this.hintsUsed = 1;
       this.secondsLeft = 14.2;
       this.timeSec = 2.6;
-      // Behaved Cobalt Glaze Prism illuminating the zone around Unfound #11 (492, 336) offset cleanly!
+      // Behaved Cobalt Glaze Prism illuminating the zone around Unfound #11 (114, 454) cleanly!
       this.activePrism = {
-        cx: 484,
-        cy: 342,
-        radius: 68,
+        cx: 120,
+        cy: 438,
+        radius: 62,
         timer: 4.8,
         maxTimer: 6.5,
         targetId: 11,
       };
-      // 1 Visible Thermal Soot Blister penalty on empty lower cobblestone square (266, 488)
+      // 1 Visible Thermal Soot Blister penalty cleanly on open courtyard stone (378, 492)
       this.blisters = [{
-        x: 268,
-        y: 468,
+        x: 378,
+        y: 472,
         timer: 3.4,
         maxTimer: 4.2,
       }];
