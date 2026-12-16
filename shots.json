@@ -1,0 +1,6 @@
+[
+  { "name": "01-kiln-cover.jpg", "query": "?shot=cover&seed=103" },
+  { "name": "02-overfire-prism.jpg", "query": "?shot=late&seed=502" },
+  { "name": "03-chamber-atlas.jpg", "query": "?shot=atlas&seed=103" },
+  { "name": "04-firing-verdict.jpg", "query": "?shot=verdict&seed=103" }
+]
