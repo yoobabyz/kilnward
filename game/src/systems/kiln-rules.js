@@ -194,7 +194,7 @@ class KilnGameEngine {
       this.startMural(14, 'master', 0);
       this.foundOrder = [0, 1, 2, 3]; this.foundSet = new Set(this.foundOrder);
       this.stokedActive = true; this.streak = 4; this.maxStreak = 4; this.score = 2140;
-      this.secondsLeft = 72; this.rakingPhase = 0.32; this.timeSec = 1.4;
+      this.secondsLeft = 48; this.rakingPhase = 0.32; this.timeSec = 1.4;
       this.freshWeld = { anomId: 3, progress: 0.9, calloutText: 'STOKED DRAFT ×4 · +540 · VENT -120°C' };
       this.screen = 'play'; return true;
     }

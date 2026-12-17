@@ -1,159 +1,58 @@
-// Offline Web Audio ceramic kiln synthesizer: Kintsugi chimes, bellows roar, prism chord, and blister crack.
+// Offline Web Audio synthesizer for KILNWARD: ceramic Kintsugi weld chime, bellows draft whoosh,
+// Cobalt Prism resonance, thermal soot blister crack, and Master Potter verdict fanfare.
 
 class KilnAudioSynth {
-  constructor() {
-    this.ctx = null;
-    this.muted = false;
-  }
+  constructor() { this.ctx = null; this.muted = false; }
 
   unlock() {
     if (this.muted) return;
     if (!this.ctx) {
-      const AudioCtor = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtor) {
-        this.ctx = new AudioCtor();
-      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
     }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
   }
 
-  toggleMute() {
-    this.muted = !this.muted;
-    return this.muted;
+  toggleMute() { this.muted = !this.muted; return this.muted; }
+
+  tone(freq, dur, type, vol, delay, endFreq) {
+    if (this.muted || !this.ctx) return;
+    const t0 = this.ctx.currentTime + (delay || 0), osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+    osc.type = type || 'sine'; osc.frequency.setValueAtTime(freq, t0);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol || 0.08, t0 + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(this.ctx.destination); osc.start(t0); osc.stop(t0 + dur + 0.02);
   }
 
   playKintsugiWeld(streak, stoked) {
-    if (this.muted) return;
     this.unlock();
-    if (!this.ctx) return;
-
-    const now = this.ctx.currentTime;
-    const baseFreq = 523.25 * Math.pow(1.075, Math.min(streak, 8));
-    const freqs = stoked ? [baseFreq, baseFreq * 1.5, baseFreq * 2] : [baseFreq, baseFreq * 1.25];
-
-    for (let i = 0; i < freqs.length; i++) {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = i === 0 ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(freqs[i], now + i * 0.045);
-      gain.gain.setValueAtTime(0.001, now + i * 0.045);
-      gain.gain.linearRampToValueAtTime(0.11 / (i + 1), now + i * 0.045 + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.045 + 0.42);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now + i * 0.045);
-      osc.stop(now + i * 0.045 + 0.46);
-    }
-
-    if (stoked) {
-      this.playSteamVent(now + 0.03);
-    }
-  }
-
-  playSteamVent(startTime) {
-    if (!this.ctx || this.muted) return;
-    const length = Math.floor(this.ctx.sampleRate * 0.22);
-    const buf = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < length; i++) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / length);
-    }
-    const src = this.ctx.createBufferSource();
-    src.buffer = buf;
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(2200, startTime);
-    filter.Q.setValueAtTime(1.8, startTime);
-    const gain = this.ctx.createGain();
-    gain.gain.setValueAtTime(0.07, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.22);
-    src.connect(filter);
-    filter.connect(gain);
-    gain.connect(this.ctx.destination);
-    src.start(startTime);
-  }
-
-  playBlisterCrack() {
-    if (this.muted) return;
-    this.unlock();
-    if (!this.ctx) return;
-
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(175, now);
-    osc.frequency.exponentialRampToValueAtTime(62, now + 0.18);
-    gain.gain.setValueAtTime(0.12, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.22);
-  }
-
-  playCobaltPrism() {
-    if (this.muted) return;
-    this.unlock();
-    if (!this.ctx) return;
-
-    const now = this.ctx.currentTime;
-    for (const [i, freq] of [[0, 659.25], [1, 987.77], [2, 1318.5]]) {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + i * 0.05);
-      gain.gain.setValueAtTime(0.001, now + i * 0.05);
-      gain.gain.linearRampToValueAtTime(0.06, now + i * 0.05 + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.05 + 0.55);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now + i * 0.05);
-      osc.stop(now + i * 0.05 + 0.6);
-    }
+    const base = 440 + Math.min(7, streak || 1) * 52;
+    this.tone(base, 0.22, 'triangle', 0.11, 0, base * 1.12);
+    this.tone(base * 1.5, 0.28, 'sine', 0.08, 0.05);
+    if (stoked) this.tone(base * 2, 0.32, 'sine', 0.07, 0.09);
   }
 
   playDraftToggle(active) {
-    if (this.muted) return;
     this.unlock();
-    if (!this.ctx) return;
+    this.tone(active ? 180 : 280, 0.16, 'sawtooth', 0.05, 0, active ? 360 : 140);
+  }
 
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(active ? 190 : 320, now);
-    osc.frequency.exponentialRampToValueAtTime(active ? 380 : 160, now + 0.14);
-    gain.gain.setValueAtTime(0.08, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.18);
+  playCobaltPrism() {
+    this.unlock();
+    this.tone(660, 0.34, 'sine', 0.08, 0, 880);
+    this.tone(990, 0.38, 'triangle', 0.06, 0.07, 1320);
+  }
+
+  playBlisterCrack() {
+    this.unlock();
+    this.tone(165, 0.18, 'sawtooth', 0.09, 0, 62);
+    this.tone(110, 0.22, 'square', 0.06, 0.04, 48);
   }
 
   playVerdictFanfare(won) {
-    if (this.muted) return;
     this.unlock();
-    if (!this.ctx) return;
-
-    const now = this.ctx.currentTime;
-    const notes = won ? [523.25, 659.25, 783.99, 1046.5] : [311.13, 277.18, 233.08];
-    notes.forEach((freq, idx) => {
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'triangle';
-      const t = now + idx * 0.11;
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.45);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.5);
-    });
+    const notes = won ? [523, 659, 784, 1046] : [330, 294, 247, 196];
+    notes.forEach((n, i) => this.tone(n, 0.26, won ? 'triangle' : 'sawtooth', 0.08, i * 0.09));
   }
 }

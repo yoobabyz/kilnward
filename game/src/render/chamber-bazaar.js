@@ -1,25 +1,17 @@
 // Shot 2 Late-Hunt Masterwork — Chamber V: Caldera Ceramicist's Grand Bazaar (16-flaw pool; 15 active).
-// Crimson-violet volcanic twilight harbor bazaar: distant caldera & aqueduct, terraced pottery pavilions,
-// beehive master kiln hearth, artisan ceramic stalls & moored lateen spice felucca.
+// Crimson-violet volcanic twilight harbor bazaar: aqueduct watch-lanterns, brick beehive kiln with ember coals,
+// draped Persian balustrade carpets, hanging spice garlands, artisan stall & moored lateen spice felucca.
 
 const BAZAAR_ANOMALIES = [
-  { id: 0, x: 96, y: 120, r: 22, kind: 'hearth_glow', label: 'Aqueduct Watchfire Brazier' },
-  { id: 1, x: 214, y: 112, r: 22, kind: 'motif_swap', label: 'Twilight Crescent Sky' },
-  { id: 2, x: 404, y: 108, r: 22, kind: 'fauna_swap', label: 'Caldera Ridge Gulls' },
-  { id: 3, x: 516, y: 122, r: 22, kind: 'motif_swap', label: 'East Dome Spire Pennant' },
-  { id: 4, x: 78, y: 222, r: 22, kind: 'hearth_glow', label: 'West Arcade Lattice Window' },
-  { id: 5, x: 162, y: 244, r: 22, kind: 'prop_omit', label: 'Bazaar Hanging Brass Lamp' },
-  { id: 6, x: 254, y: 196, r: 22, kind: 'kiln_crack', label: 'Kiln Chimney Ember Plume' },
-  { id: 7, x: 348, y: 198, r: 22, kind: 'tile_crest', label: 'Kiln Dome Brass Finial' },
-  { id: 8, x: 446, y: 244, r: 22, kind: 'hearth_glow', label: 'East Hanging Brass Lamp' },
-  { id: 9, x: 526, y: 224, r: 22, kind: 'shutter_state', label: 'Gallery Balcony Shutters' },
-  { id: 10, x: 301, y: 318, r: 24, kind: 'hearth_glow', label: 'Master Kiln Furnace Hearth' },
-  { id: 11, x: 526, y: 332, r: 24, kind: 'motif_swap', label: 'East Guild Tapestry Crest' },
-  { id: 12, x: 104, y: 448, r: 26, kind: 'glaze_pigment', label: 'Market Stall Glaze Amphora' },
-  { id: 13, x: 274, y: 454, r: 26, kind: 'pose_tilt', label: 'Master Ceramist Platter' },
-  { id: 14, x: 474, y: 486, r: 28, kind: 'sail_heraldry', label: 'Spice Felucca Sail & Lamp' },
-  { id: 15, x: 184, y: 338, r: 22, kind: 'count_delta', label: 'West Awning Spice Jars' },
-];
+  [0, 96, 120, 22, 'hearth_glow', 'West Aqueduct Watchfire'], [1, 214, 112, 22, 'motif_swap', 'Twilight Crescent Sky'],
+  [2, 404, 120, 22, 'hearth_glow', 'East Aqueduct Lantern Turret'], [3, 516, 122, 22, 'motif_swap', 'East Dome Spire Pennant'],
+  [4, 78, 222, 22, 'hearth_glow', 'West Arcade Lattice Window'], [5, 162, 244, 22, 'prop_omit', 'Bazaar Hanging Brass Lamp'],
+  [6, 254, 196, 22, 'kiln_crack', 'Kiln Chimney Ember Plume'], [7, 348, 198, 22, 'tile_crest', 'Kiln Dome Brass Finial'],
+  [8, 446, 244, 22, 'hearth_glow', 'East Hanging Brass Lamp'], [9, 526, 224, 22, 'shutter_state', 'Gallery Balcony Shutters'],
+  [10, 301, 318, 24, 'hearth_glow', 'Master Kiln Furnace Hearth'], [11, 526, 332, 24, 'motif_swap', 'East Guild Tapestry Crest'],
+  [12, 104, 448, 26, 'glaze_pigment', 'Market Stall Glaze Amphora'], [13, 274, 454, 26, 'pose_tilt', 'Master Ceramist Platter'],
+  [14, 474, 486, 28, 'sail_heraldry', 'Spice Felucca Sail & Lamp'], [15, 184, 338, 22, 'count_delta', 'West Awning Spice Jars'],
+].map(([id, x, y, r, kind, label]) => ({ id, x, y, r, kind, label }));
 
 function paintChamberBazaarMural(ctx, w, h, variantFlags, paletteShift) {
   const f = variantFlags || {};
@@ -28,15 +20,12 @@ function paintChamberBazaarMural(ctx, w, h, variantFlags, paletteShift) {
   drawVolumetricShaft(ctx, 456, 24, 64, 412, 482, 146, 'rgba(255,162,108,0.14)');
   fillPoly(ctx, [[0, 266], [132, 208], [278, 144], [324, 144], [448, 212], [w, 248], [w, 300], [0, 300]], '#361c34');
   paintRadialGlow(ctx, 301, 142, 46, 'rgba(255,128,56,0.42)', 'rgba(255,92,36,0)');
-  drawCalderaAqueduct(ctx, w, Boolean(f.a0));
+  drawCalderaAqueduct(ctx, w, Boolean(f.a0), Boolean(f.a2));
 
   if (!f.a1) {
     ctx.fillStyle = '#fff0c2'; ctx.beginPath(); ctx.arc(212, 112, 11, 0.42, Math.PI * 2 - 0.42);
     ctx.arc(218, 110, 9, Math.PI * 2 - 0.6, 0.6, true); ctx.closePath(); ctx.fill();
   } else drawFourPointStar(ctx, 214, 112, 11, '#ffe47a');
-
-  paintBirdSilhouette(ctx, 394, 104, 0.9, 'gliding');
-  if (!f.a2) paintBirdSilhouette(ctx, 420, 114, 0.72, 'gliding');
 
   drawBazaarMasterKilnHearth(ctx, f);
   drawWestBazaarHouse(ctx, f);
@@ -58,18 +47,28 @@ function paintChamberBazaarMural(ctx, w, h, variantFlags, paletteShift) {
   drawMajolicaWaveFrieze(ctx, w, h);
 }
 
-function drawCalderaAqueduct(ctx, w, brazierOff) {
+function drawCalderaAqueduct(ctx, w, brazierOff, eastTurretOff) {
   ctx.fillStyle = '#5c3c48'; ctx.fillRect(0, 134, w, 12);
   ctx.fillStyle = '#4e313d';
   for (let x = 22; x < w; x += 48) {
     ctx.fillRect(x - 6, 144, 12, 42);
     ctx.beginPath(); ctx.arc(x + 24, 162, 18, Math.PI, 0); ctx.lineTo(x + 42, 144); ctx.lineTo(x + 6, 144); ctx.closePath(); ctx.fill();
   }
+  // ANOMALY #0 (96, 120): West Aqueduct Watchfire Brazier
   fillPoly(ctx, [[86, 124], [106, 124], [101, 134], [91, 134]], '#2a1c22');
   if (!brazierOff) {
     paintRadialGlow(ctx, 96, 116, 26, 'rgba(255,214,96,0.85)', 'rgba(255,108,32,0)');
     ctx.fillStyle = '#ff9836'; ctx.beginPath(); ctx.moveTo(89, 124); ctx.quadraticCurveTo(96, 104, 103, 124); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.moveTo(92, 124); ctx.quadraticCurveTo(96, 112, 100, 124); ctx.closePath(); ctx.fill();
+  }
+  // ANOMALY #2 (404, 120): East Aqueduct Stone Lantern Turret (crisp & visible inside Seal #3!)
+  ctx.fillStyle = '#785058'; ctx.fillRect(393, 112, 22, 22);
+  fillPoly(ctx, [[390, 112], [404, 100], [418, 112]], '#a64632');
+  if (!eastTurretOff) {
+    paintRadialGlow(ctx, 404, 122, 22, 'rgba(255,220,114,0.82)', 'rgba(255,134,38,0)');
+    ctx.fillStyle = '#ffdf72'; ctx.fillRect(399, 116, 10, 13);
+  } else {
+    ctx.fillStyle = '#1b2638'; ctx.fillRect(399, 116, 10, 13);
   }
 }
 
@@ -86,10 +85,15 @@ function drawBazaarMasterKilnHearth(ctx, f) {
     fillPoly(ctx, [[336, 188], [348, 170], [360, 188]], '#e5b242'); fillStrokeCircle(ctx, 348, 168, 3, '#fff0a8');
   } else { ctx.fillStyle = '#3d4c5c'; ctx.fillRect(336, 184, 24, 5); }
 
-  drawSculptedRelief(ctx, () => {
+  // Sculpted Fired-Brick Beehive Master Kiln Dome with curved brick courses & riveted brass hoops
+  const domePath = () => {
     ctx.beginPath(); ctx.moveTo(cx - 64, 366); ctx.bezierCurveTo(cx - 64, 244, cx - 32, 212, cx, 212);
     ctx.bezierCurveTo(cx + 32, 212, cx + 64, 244, cx + 64, 366); ctx.closePath();
-  }, makeLinGrad(ctx, cx - 64, 214, cx + 68, 356, [[0, '#e87e42'], [0.5, '#b64a24'], [1, '#581e16']]), 'rgba(255,224,168,0.45)', 12);
+  };
+  drawSculptedRelief(ctx, domePath, makeLinGrad(ctx, cx - 64, 214, cx + 68, 356, [[0, '#e87e42'], [0.5, '#b64a24'], [1, '#581e16']]), 'rgba(255,224,168,0.45)', 12);
+  ctx.save(); domePath(); ctx.clip();
+  paintAshlarStonework(ctx, cx - 66, 212, 132, 156, 11, 6, 'rgba(38,14,12,0.28)', null, 519);
+  ctx.restore();
 
   ctx.strokeStyle = '#e6b244'; ctx.lineWidth = 2.6;
   for (const [ry, rw] of [[254, 48], [292, 58], [332, 62]]) {
@@ -102,6 +106,8 @@ function drawBazaarMasterKilnHearth(ctx, f) {
   ctx.strokeStyle = '#e8b343'; ctx.lineWidth = 2.4; ctx.stroke();
   if (hot) {
     ctx.fillStyle = '#fff8cf'; ctx.beginPath(); ctx.moveTo(cx - 12, 360); ctx.quadraticCurveTo(cx, 308, cx + 12, 360); ctx.closePath(); ctx.fill();
+    // Glowing hearth ember coals spilling across brick apron
+    paintRadialGlow(ctx, cx, 368, 28, 'rgba(255,148,48,0.52)', 'rgba(255,88,24,0)');
   } else strokeSegs(ctx, [[cx, 300, cx, 362], [cx - 22, 332, cx + 22, 332]], '#6c7c8e', 1.8);
   paintMajolicaAmphora(ctx, 218, 364, 10, 18, '#237c78', '#ffd84d', true);
   paintMajolicaAmphora(ctx, 384, 364, 10, 18, '#1f5490', '#ffd84d', true);
@@ -128,12 +134,25 @@ function drawEastBazaarGallery(ctx, f) {
 }
 
 function drawBazaarQuayAndHarbor(ctx, w, h, f) {
-  fillLinearGradientRect(ctx, 0, 400, w, 44, [[0, '#e0caa6'], [0.65, '#a88c6c'], [1, '#685442']]);
+  // Carved Stone Bazaar Parapet Wall with recessed arcade arches & draped Persian carpets (zero blank strip!)
+  fillLinearGradientRect(ctx, 0, 398, w, 46, [[0, '#dfd0b4'], [0.55, '#a88c6c'], [1, '#685442']]);
+  paintAshlarStonework(ctx, 0, 402, w, 40, 2, 12, 'rgba(38,26,20,0.25)', 'rgba(255,244,222,0.32)', 555);
+  // Draped woven crimson & turquoise bazaar carpets hanging naturally over parapet balustrade
+  for (const [rx, col] of [[24, '#9a2832'], [184, '#1c5478'], [382, '#9a2832'], [554, '#246c64']]) {
+    ctx.fillStyle = col; ctx.fillRect(rx, 400, 32, 34);
+    ctx.strokeStyle = '#e5b244'; ctx.lineWidth = 1.3; ctx.strokeRect(rx + 3, 403, 26, 28);
+    drawFourPointStar(ctx, rx + 16, 417, 6, '#ffe078');
+  }
+  // Potted Mediterranean fan palms flanking the terrace parapet
+  drawBotanicalCluster(ctx, 22, 398, 20, 14, '#154434', '#276e4e', '#4ea874', 561);
+  drawBotanicalCluster(ctx, 578, 398, 20, 14, '#154434', '#276e4e', '#4ea874', 563);
+
   fillLinearGradientRect(ctx, 0, 444, 374, h - 444, [[0, '#5a4942'], [0.5, '#3b302e'], [1, '#221b1d']]);
   const segs = [];
   for (let py = 458; py < h; py += 22) segs.push([0, py, 368, py]);
   for (let px = 36; px < 360; px += 46) segs.push([px, 444, px - 28, h]);
   strokeSegs(ctx, segs, 'rgba(255,236,198,0.14)', 1);
+
   paintCanalWater(ctx, 346, 444, w - 346, h - 444, '#1b4a62', '#13354c', '#091a2a', [
     { x: 416, w: 34, h: 98, col: '#f2a84a', alpha: 0.34 },
     { x: 492, w: 48, h: 112, col: f.a14 ? '#6e849c' : '#ffcf66', alpha: 0.36 },

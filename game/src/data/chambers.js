@@ -1,5 +1,4 @@
-// Data catalogs for KILNWARD: 6 Kiln Chambers, 36 playable ceramic murals (6-18 diffs, 414 handcrafted
-// differences), 12 glaze flaw classes, and 5 playable firing modes.
+// Data catalogs for KILNWARD: 6 Kiln Chambers, 36 ceramic murals (6-18 diffs), 12 glaze flaw classes, 5 modes.
 
 const GLAZE_FLAW_CLASSES = [
   { id: 'glaze_pigment', name: 'Glaze Pigment', color: '#e06058', code: 'PIG' },
@@ -33,69 +32,39 @@ const KILN_CHAMBERS = [
   { id: 5, roman: 'VI', title: 'Cobalt Astrolabe Observatory', tier: 'LAUREATE', diffCount: 18, baseSeconds: 150, biome: 'astral', accent: '#d9b44a', murals: ['Armillary Vault North', 'Zodiac Meridian Ring', 'Comet Gallery Balcony', 'Celestial Globe Hall', 'Solstice Compass Floor', 'Imperial Kiln Crown'] },
 ];
 
-// Build flat catalog of 36 deterministic playable murals (6 per Chamber, 414 handcrafted diffs total)
 const ALL_KILN_MURALS = [];
 for (let c = 0; c < KILN_CHAMBERS.length; c++) {
   const ch = KILN_CHAMBERS[c];
   for (let m = 0; m < ch.murals.length; m++) {
     ALL_KILN_MURALS.push({
-      globalIndex: c * 6 + m,
-      muralNumber: c * 6 + m + 1,
-      chamberId: c,
-      muralInChamber: m,
-      title: ch.murals[m],
-      chamberRoman: ch.roman,
-      chamberTitle: ch.title,
-      tier: ch.tier,
-      biome: ch.biome,
-      diffCount: ch.diffCount,
-      baseSeconds: ch.baseSeconds,
-      paletteShift: m % 3,
-      seed: (c + 1) * 100 + (m + 1),
+      globalIndex: c * 6 + m, muralNumber: c * 6 + m + 1, chamberId: c, muralInChamber: m,
+      title: ch.murals[m], chamberRoman: ch.roman, chamberTitle: ch.title, tier: ch.tier,
+      biome: ch.biome, diffCount: ch.diffCount, baseSeconds: ch.baseSeconds,
+      paletteShift: m % 3, seed: (c + 1) * 100 + (m + 1),
     });
   }
 }
 
-function getBiomePainter(biome) {
-  if (biome === 'caravel') return paintChamberCaravelMural;
-  if (biome === 'bazaar') return paintChamberBazaarMural;
-  if (biome === 'courtyard') return paintChamberCourtyardMural;
-  if (biome === 'olive') return paintChamberOliveMural;
-  if (biome === 'cloister') return paintChamberCloisterMural;
-  return paintChamberAstralMural;
+function getBiomePainter(b) {
+  return b === 'caravel' ? paintChamberCaravelMural : b === 'bazaar' ? paintChamberBazaarMural
+    : b === 'courtyard' ? paintChamberCourtyardMural : b === 'olive' ? paintChamberOliveMural
+    : b === 'cloister' ? paintChamberCloisterMural : paintChamberAstralMural;
 }
 
-function getBiomeAnomalyPool(biome) {
-  if (biome === 'caravel') return CARAVEL_COVER_ANOMALIES;
-  if (biome === 'bazaar') return BAZAAR_ANOMALIES;
-  if (biome === 'courtyard') return COURTYARD_ANOMALIES;
-  if (biome === 'olive') return OLIVE_ANOMALIES;
-  if (biome === 'cloister') return CLOISTER_ANOMALIES;
-  return ASTRAL_ANOMALIES;
+function getBiomeAnomalyPool(b) {
+  return b === 'caravel' ? CARAVEL_COVER_ANOMALIES : b === 'bazaar' ? BAZAAR_ANOMALIES
+    : b === 'courtyard' ? COURTYARD_ANOMALIES : b === 'olive' ? OLIVE_ANOMALIES
+    : b === 'cloister' ? CLOISTER_ANOMALIES : ASTRAL_ANOMALIES;
 }
 
 function selectMuralAnomalies(mural, modeId, extraSeed) {
-  const pool = getBiomeAnomalyPool(mural.biome);
-  const count = Math.min(mural.diffCount, pool.length);
-  // Cover (Chamber III Mural 15) & Shot 2 (Chamber V Mural 26) use canonical ordered slots
-  if (modeId !== 'endless' && (mural.muralNumber === 15 || mural.muralNumber === 26)) {
-    return pool.slice(0, count);
-  }
-  const rng = new SeededRng(mural.seed * 31 + (extraSeed || 0));
-  const indices = pool.map((_, idx) => idx);
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(rng.next() * (i + 1));
-    const tmp = indices[i];
-    indices[i] = indices[j];
-    indices[j] = tmp;
-  }
-  return indices.slice(0, count).sort((a, b) => a - b).map((idx) => pool[idx]);
+  const pool = getBiomeAnomalyPool(mural.biome), count = Math.min(mural.diffCount, pool.length);
+  if (modeId !== 'endless' && (mural.muralNumber === 15 || mural.muralNumber === 26)) return pool.slice(0, count);
+  const rng = new SeededRng(mural.seed * 31 + (extraSeed || 0)), idx = pool.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rng.next() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+  return idx.slice(0, count).sort((a, b) => a - b).map((i) => pool[i]);
 }
 
 function buildVariantFlags(anomalies) {
-  const flags = {};
-  for (const a of anomalies) {
-    flags[`a${a.id}`] = true;
-  }
-  return flags;
+  const f = {}; for (const a of anomalies) f[`a${a.id}`] = true; return f;
 }

@@ -1,7 +1,7 @@
 // KILNWARD main bootstrap, offscreen ceramic buffer caching for 1.8× Synced Twin Loupe,
 // fixed-timestep loop, unified keyboard/mouse router, and deterministic shot presets.
 
-const KILNWARD_APP = { canvas: null, ctx: null, audio: null, engine: null, frozenShot: false, lastTime: 0, panelLeftBuf: null, panelRightBuf: null };
+const KILNWARD_APP = { canvas: null, ctx: null, audio: null, engine: null, frozenShot: false, lastTime: 0, panelLeftBuf: null, panelRightBuf: null, cacheKey: '' };
 
 function ensurePanelBuffers() {
   if (!KILNWARD_APP.panelLeftBuf) {
@@ -23,17 +23,21 @@ function renderPlayScreen(ctx, engine) {
 
   drawKilnBackdropAndFrame(ctx, heatRatio, engine.stokedActive, engine.timeSec, L);
 
-  const accent = KILN_CHAMBERS[engine.mural.chamberId].accent;
-  const lCtx = KILNWARD_APP.panelLeftBuf.getContext('2d'), rCtx = KILNWARD_APP.panelRightBuf.getContext('2d');
-  lCtx.clearRect(0, 0, KILN_LAYOUT.panelW, KILN_LAYOUT.panelH);
-  rCtx.clearRect(0, 0, KILN_LAYOUT.panelW, KILN_LAYOUT.panelH);
-
-  renderCeramicMuralPanel(lCtx, 0, 0, KILN_LAYOUT.panelW, KILN_LAYOUT.panelH, painter, {}, {
-    rakingSweep: engine.rakingPhase, cornerAccent: accent, mirrorX: false, paletteShift: engine.mural.paletteShift,
-  });
-  renderCeramicMuralPanel(rCtx, 0, 0, KILN_LAYOUT.panelW, KILN_LAYOUT.panelH, painter, engine.variantFlags, {
-    rakingSweep: engine.rakingPhase, cornerAccent: accent, mirrorX: mode.mirrorX, paletteShift: engine.mural.paletteShift,
-  });
+  // Cache offscreen ceramic mural buffers so 1.8× Twin Loupe tracking & play run at locked 60 FPS!
+  const key = `${engine.mural.globalIndex}:${engine.modeId}:${engine.extraSeed}:${mode.mirrorX}:${Math.round(engine.rakingPhase * 40)}`;
+  if (KILNWARD_APP.cacheKey !== key) {
+    KILNWARD_APP.cacheKey = key;
+    const accent = KILN_CHAMBERS[engine.mural.chamberId].accent;
+    const lCtx = KILNWARD_APP.panelLeftBuf.getContext('2d'), rCtx = KILNWARD_APP.panelRightBuf.getContext('2d');
+    lCtx.clearRect(0, 0, KILN_LAYOUT.panelW, KILN_LAYOUT.panelH);
+    rCtx.clearRect(0, 0, KILN_LAYOUT.panelW, KILN_LAYOUT.panelH);
+    renderCeramicMuralPanel(lCtx, 0, 0, KILN_LAYOUT.panelW, KILN_LAYOUT.panelH, painter, {}, {
+      rakingSweep: engine.rakingPhase, cornerAccent: accent, mirrorX: false, paletteShift: engine.mural.paletteShift,
+    });
+    renderCeramicMuralPanel(rCtx, 0, 0, KILN_LAYOUT.panelW, KILN_LAYOUT.panelH, painter, engine.variantFlags, {
+      rakingSweep: engine.rakingPhase, cornerAccent: accent, mirrorX: mode.mirrorX, paletteShift: engine.mural.paletteShift,
+    });
+  }
 
   ctx.drawImage(KILNWARD_APP.panelLeftBuf, L.leftX, L.panelY, L.panelW, L.panelH);
   ctx.drawImage(KILNWARD_APP.panelRightBuf, L.rightX, L.panelY, L.panelW, L.panelH);

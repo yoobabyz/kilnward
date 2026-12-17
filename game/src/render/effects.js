@@ -109,6 +109,18 @@ function drawSyncedTwinLoupe(ctx, srcCanvas, screenX, screenY, srcX, srcY, radiu
   if (!srcCanvas) return;
   const r = radius || 50, z = zoom || 1.8;
   ctx.save();
+  // Turned-mahogany & forged-brass handheld magnifier handle angled 42° down-right (unmistakable at thumbnail scale!)
+  ctx.save();
+  ctx.translate(screenX, screenY);
+  ctx.rotate(0.74);
+  ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = '#c89236'; ctx.fillRect(r + 2, -5.5, 10, 11);
+  ctx.fillStyle = makeLinGrad(ctx, r + 10, -7, r + 48, 7, [[0, '#8c4824'], [0.45, '#522214'], [1, '#220e0a']]);
+  drawRoundedRectPath(ctx, r + 10, -7, 36, 14, 6); ctx.fill();
+  ctx.strokeStyle = '#e5b246'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.fillStyle = '#ffd866'; ctx.fillRect(r + 12, -6.5, 4, 13); ctx.fillRect(r + 40, -5.5, 3, 11);
+  ctx.restore();
+
   ctx.shadowColor = 'rgba(0,0,0,0.78)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
   fillStrokeCircle(ctx, screenX, screenY, r + 4, '#241812');
   ctx.shadowColor = 'transparent';

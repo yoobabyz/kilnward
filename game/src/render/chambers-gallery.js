@@ -1,66 +1,41 @@
 // Sculpted Painterly Majolica Biomes for Chambers I, II, IV, and VI (escalated pools: 8, 10, 14, 18 flaws).
 
 const COURTYARD_ANOMALIES = [
-  { id: 0, x: 108, y: 126, r: 26, kind: 'fauna_swap', label: 'Cloister Roof Doves' },
-  { id: 1, x: 301, y: 152, r: 26, kind: 'hearth_glow', label: 'Archway Brass Lantern' },
-  { id: 2, x: 492, y: 196, r: 26, kind: 'shutter_state', label: 'East Balcony Shutters' },
-  { id: 3, x: 112, y: 274, r: 26, kind: 'sail_heraldry', label: 'Striped Citrus Awning' },
-  { id: 4, x: 486, y: 318, r: 26, kind: 'glaze_pigment', label: 'East Citrus Planter' },
-  { id: 5, x: 301, y: 406, r: 28, kind: 'water_invert', label: 'Majolica Fountain Arcs' },
-  { id: 6, x: 112, y: 446, r: 26, kind: 'count_delta', label: 'West Terracotta Lemons' },
-  { id: 7, x: 484, y: 452, r: 26, kind: 'tile_crest', label: 'Cobalt Amphora Urn' },
-];
+  [0, 108, 126, 26, 'fauna_swap', 'Cloister Roof Doves'], [1, 301, 152, 26, 'hearth_glow', 'Archway Brass Lantern'],
+  [2, 492, 196, 26, 'shutter_state', 'East Balcony Shutters'], [3, 112, 274, 26, 'sail_heraldry', 'Striped Citrus Awning'],
+  [4, 486, 318, 26, 'glaze_pigment', 'East Citrus Planter'], [5, 301, 406, 28, 'water_invert', 'Majolica Fountain Arcs'],
+  [6, 112, 446, 26, 'count_delta', 'West Terracotta Lemons'], [7, 484, 452, 26, 'tile_crest', 'Cobalt Amphora Urn'],
+].map(([id, x, y, r, kind, label]) => ({ id, x, y, r, kind, label }));
 
 const OLIVE_ANOMALIES = [
-  { id: 0, x: 118, y: 114, r: 24, kind: 'fauna_swap', label: 'Viaduct Sunset Swallows' },
-  { id: 1, x: 302, y: 132, r: 24, kind: 'motif_swap', label: 'Millhouse Chimney Plume' },
-  { id: 2, x: 498, y: 128, r: 24, kind: 'motif_swap', label: 'Dovecote Roof Weathervane' },
-  { id: 3, x: 234, y: 242, r: 24, kind: 'shutter_state', label: 'Mill Upper Window Shutters' },
-  { id: 4, x: 368, y: 244, r: 24, kind: 'hearth_glow', label: 'Mill Porch Brass Lantern' },
-  { id: 5, x: 498, y: 256, r: 24, kind: 'motif_swap', label: 'Dovecote Guild Crest' },
-  { id: 6, x: 108, y: 356, r: 26, kind: 'count_delta', label: 'Terrace Olive Oil Jars' },
-  { id: 7, x: 416, y: 348, r: 28, kind: 'pose_tilt', label: 'Timber Millwheel Spokes' },
-  { id: 8, x: 258, y: 462, r: 26, kind: 'water_invert', label: 'Millstream Floating Lantern' },
-  { id: 9, x: 496, y: 464, r: 26, kind: 'glaze_pigment', label: 'Stream Bank Amphorae' },
-];
+  [0, 118, 114, 24, 'fauna_swap', 'Viaduct Sunset Swallows'], [1, 302, 132, 24, 'motif_swap', 'Millhouse Chimney Plume'],
+  [2, 498, 128, 24, 'motif_swap', 'Dovecote Roof Weathervane'], [3, 234, 242, 24, 'shutter_state', 'Mill Upper Window Shutters'],
+  [4, 368, 244, 24, 'hearth_glow', 'Mill Porch Brass Lantern'], [5, 498, 256, 24, 'motif_swap', 'Dovecote Guild Crest'],
+  [6, 108, 356, 26, 'count_delta', 'Terrace Olive Oil Jars'], [7, 416, 348, 28, 'pose_tilt', 'Timber Millwheel Spokes'],
+  [8, 258, 462, 26, 'water_invert', 'Millstream Floating Lantern'], [9, 496, 464, 26, 'glaze_pigment', 'Stream Bank Amphorae'],
+].map(([id, x, y, r, kind, label]) => ({ id, x, y, r, kind, label }));
 
 const CLOISTER_ANOMALIES = [
-  { id: 0, x: 112, y: 122, r: 22, kind: 'hearth_glow', label: 'West Horseshoe Brass Lamp' },
-  { id: 1, x: 301, y: 116, r: 22, kind: 'motif_swap', label: 'Central Spandrel Medallion' },
-  { id: 2, x: 490, y: 122, r: 22, kind: 'hearth_glow', label: 'East Horseshoe Brass Lamp' },
-  { id: 3, x: 112, y: 214, r: 22, kind: 'motif_swap', label: 'West Arch Lantern Glow' },
-  { id: 4, x: 301, y: 204, r: 22, kind: 'tile_crest', label: 'Center Arch Star Lattice' },
-  { id: 5, x: 490, y: 214, r: 22, kind: 'prop_omit', label: 'East Arch Hanging Incense' },
-  { id: 6, x: 64, y: 318, r: 22, kind: 'glaze_pigment', label: 'West Pomegranate Urn' },
-  { id: 7, x: 212, y: 318, r: 24, kind: 'motif_swap', label: 'West Silk Tapestry' },
-  { id: 8, x: 390, y: 318, r: 24, kind: 'motif_swap', label: 'East Silk Tapestry' },
-  { id: 9, x: 538, y: 318, r: 22, kind: 'count_delta', label: 'East Terracotta Planter' },
-  { id: 10, x: 146, y: 424, r: 26, kind: 'fauna_swap', label: 'Fanning Emerald Peacock' },
-  { id: 11, x: 301, y: 382, r: 26, kind: 'pose_tilt', label: 'Equatorial Brass Sundial' },
-  { id: 12, x: 458, y: 424, r: 26, kind: 'fauna_swap', label: 'East Balustrade Peacock' },
-  { id: 13, x: 301, y: 504, r: 26, kind: 'water_invert', label: 'Reflecting Pool Lotus' },
-];
+  [0, 112, 122, 22, 'hearth_glow', 'West Horseshoe Brass Lamp'], [1, 301, 116, 22, 'motif_swap', 'Central Spandrel Medallion'],
+  [2, 490, 122, 22, 'hearth_glow', 'East Horseshoe Brass Lamp'], [3, 112, 214, 22, 'motif_swap', 'West Arch Lantern Glow'],
+  [4, 301, 204, 22, 'tile_crest', 'Center Arch Star Lattice'], [5, 490, 214, 22, 'prop_omit', 'East Arch Hanging Incense'],
+  [6, 64, 318, 22, 'glaze_pigment', 'West Pomegranate Urn'], [7, 212, 318, 24, 'motif_swap', 'West Silk Tapestry'],
+  [8, 390, 318, 24, 'motif_swap', 'East Silk Tapestry'], [9, 538, 318, 22, 'count_delta', 'East Terracotta Planter'],
+  [10, 146, 424, 26, 'fauna_swap', 'Fanning Emerald Peacock'], [11, 301, 382, 26, 'pose_tilt', 'Equatorial Brass Sundial'],
+  [12, 458, 424, 26, 'fauna_swap', 'East Balustrade Peacock'], [13, 301, 504, 26, 'water_invert', 'Reflecting Pool Lotus'],
+].map(([id, x, y, r, kind, label]) => ({ id, x, y, r, kind, label }));
 
 const ASTRAL_ANOMALIES = [
-  { id: 0, x: 110, y: 106, r: 20, kind: 'motif_swap', label: 'West Zodiac Star Crest' },
-  { id: 1, x: 301, y: 94, r: 20, kind: 'hearth_glow', label: 'Dome Zenith Sunburst' },
-  { id: 2, x: 492, y: 106, r: 20, kind: 'motif_swap', label: 'East Zodiac Crescent' },
-  { id: 3, x: 86, y: 202, r: 20, kind: 'hearth_glow', label: 'West Lancet Starlight' },
-  { id: 4, x: 196, y: 186, r: 20, kind: 'glaze_pigment', label: 'Inner Cobalt Planet Orb' },
-  { id: 5, x: 406, y: 186, r: 20, kind: 'glaze_pigment', label: 'Outer Ruby Planet Orb' },
-  { id: 6, x: 516, y: 202, r: 20, kind: 'hearth_glow', label: 'East Lancet Comet' },
-  { id: 7, x: 144, y: 288, r: 22, kind: 'pose_tilt', label: 'West Brass Telescope' },
-  { id: 8, x: 301, y: 268, r: 24, kind: 'motif_swap', label: 'Armillary Core Sun Disc' },
-  { id: 9, x: 458, y: 288, r: 22, kind: 'prop_omit', label: 'East Celestial Sextant' },
-  { id: 10, x: 82, y: 368, r: 22, kind: 'hearth_glow', label: 'West Candelabra Flame' },
-  { id: 11, x: 208, y: 368, r: 22, kind: 'tile_crest', label: 'West Meridian Scroll' },
-  { id: 12, x: 394, y: 368, r: 22, kind: 'tile_crest', label: 'East Meridian Codex' },
-  { id: 13, x: 520, y: 368, r: 22, kind: 'hearth_glow', label: 'East Candelabra Flame' },
-  { id: 14, x: 116, y: 468, r: 24, kind: 'glaze_pigment', label: 'West Celestial Globe' },
-  { id: 15, x: 301, y: 472, r: 24, kind: 'water_invert', label: 'Compass Rose Floor Star' },
-  { id: 16, x: 486, y: 468, r: 24, kind: 'count_delta', label: 'East Alchemist Amphorae' },
-  { id: 17, x: 301, y: 378, r: 22, kind: 'kiln_crack', label: 'Astrolabe Plinth Seal' },
-];
+  [0, 110, 106, 20, 'motif_swap', 'West Zodiac Star Crest'], [1, 301, 94, 20, 'hearth_glow', 'Dome Zenith Sunburst'],
+  [2, 492, 106, 20, 'motif_swap', 'East Zodiac Crescent'], [3, 86, 202, 20, 'hearth_glow', 'West Lancet Starlight'],
+  [4, 196, 186, 20, 'glaze_pigment', 'Inner Cobalt Planet Orb'], [5, 406, 186, 20, 'glaze_pigment', 'Outer Ruby Planet Orb'],
+  [6, 516, 202, 20, 'hearth_glow', 'East Lancet Comet'], [7, 144, 288, 22, 'pose_tilt', 'West Brass Telescope'],
+  [8, 301, 268, 24, 'motif_swap', 'Armillary Core Sun Disc'], [9, 458, 288, 22, 'prop_omit', 'East Celestial Sextant'],
+  [10, 82, 368, 22, 'hearth_glow', 'West Candelabra Flame'], [11, 208, 368, 22, 'tile_crest', 'West Meridian Scroll'],
+  [12, 394, 368, 22, 'tile_crest', 'East Meridian Codex'], [13, 520, 368, 22, 'hearth_glow', 'East Candelabra Flame'],
+  [14, 116, 468, 24, 'glaze_pigment', 'West Celestial Globe'], [15, 301, 472, 24, 'water_invert', 'Compass Rose Floor Star'],
+  [16, 486, 468, 24, 'count_delta', 'East Alchemist Amphorae'], [17, 301, 378, 22, 'kiln_crack', 'Astrolabe Plinth Seal'],
+].map(([id, x, y, r, kind, label]) => ({ id, x, y, r, kind, label }));
 
 function paintChamberCourtyardMural(ctx, w, h, variantFlags, paletteShift) {
   const f = variantFlags || {};
@@ -69,6 +44,10 @@ function paintChamberCourtyardMural(ctx, w, h, variantFlags, paletteShift) {
   paintDistantHorizonRidge(ctx, w, 244, 198, '#386c8e', '#5688a8', 117);
   paintCypressSpire(ctx, 212, 240, 32, 6, '#1f4e52', '#387a6a', 14);
   paintCypressSpire(ctx, 392, 236, 36, 7, '#1f4e52', '#387a6a', 19);
+  // Distant sunlit Mediterranean sailboat gliding across the azure sea horizon
+  fillPoly(ctx, [[242, 290], [268, 290], [262, 296], [246, 296]], '#6b3e24');
+  fillPoly(ctx, [[254, 288], [254, 260], [268, 286]], '#fff6dc');
+  fillPoly(ctx, [[252, 288], [252, 266], [242, 286]], '#f2dec0');
 
   paintStuccoWall(ctx, 8, 146, 178, 250, { lit: '#faecd0', mid: '#e2c598', dark: '#a68662', sideW: 12, quoins: true, friezeCol: '#1b548a', friezeY: 16, seed: 121 });
   paintTerracottaRoof(ctx, 4, 114, 188, 34, 0.38, 'slopeRight', 122);
@@ -77,6 +56,7 @@ function paintChamberCourtyardMural(ctx, w, h, variantFlags, paletteShift) {
   paintStuccoWall(ctx, 186, 120, 230, 24, { lit: '#faf0d6', mid: '#d8be94', dark: '#947858', cornice: false });
   drawBotanicalCluster(ctx, 236, 128, 44, 14, '#1b523e', '#2d7c58', '#5bb87e', 131);
   drawBotanicalCluster(ctx, 366, 128, 44, 14, '#1b523e', '#2d7c58', '#5bb87e', 137);
+  for (const [fx, fy] of [[218, 128], [252, 132], [352, 130], [386, 128]]) fillStrokeCircle(ctx, fx, fy, 3.2, '#ef546e', '#fff0c4', 0.5);
 
   paintBirdSilhouette(ctx, 98, 120, 0.95, 'perchedGull');
   if (!f.a0) paintBirdSilhouette(ctx, 126, 112, 0.78, 'gliding');
@@ -182,15 +162,19 @@ function paintChamberCloisterMural(ctx, w, h, variantFlags, paletteShift) {
   drawVolumetricShaft(ctx, 432, 20, 68, 468, 488, 144, 'rgba(255,228,158,0.14)');
   paintStuccoWall(ctx, 18, 92, 566, 282, { lit: '#efe0c2', mid: '#c6ad88', dark: '#7c644e', ashlarRows: 10, ashlarCols: 8, friezeCol: '#185462', friezeY: 16, seed: 411 });
 
+  // Cascading twilight purple wisteria vines + cypress silhouettes inside the Moorish horseshoe arches
   [112, 301, 490].forEach((ax, i) => {
     const r = i === 1 ? 66 : 56, ay = 216;
     ctx.fillStyle = makeLinGrad(ctx, ax, ay - r, ax, 374, [[0, '#0d2a3a'], [0.65, '#194d5c'], [1, '#0c202c']]);
     ctx.beginPath(); ctx.arc(ax, ay, r, Math.PI * 0.85, Math.PI * 2.15); ctx.lineTo(ax + r * 0.86, 374); ctx.lineTo(ax - r * 0.86, 374); ctx.closePath(); ctx.fill();
+    paintCypressSpire(ctx, ax - 20, 372, 92, 9, '#0e2c34', '#1d5258', ax);
+    paintCypressSpire(ctx, ax + 24, 372, 74, 8, '#0e2c34', '#1d5258', ax + 9);
     ctx.strokeStyle = '#e5b244'; ctx.lineWidth = 2.6; ctx.stroke();
     for (const d of [-1, 1]) {
       ctx.fillStyle = '#f2e5c8'; ctx.fillRect(ax + d * (r * 0.86) - 4, ay + 24, 8, 134);
       ctx.fillStyle = '#d4a246'; ctx.fillRect(ax + d * (r * 0.86) - 7, ay + 20, 14, 7);
     }
+    for (let wx = ax - 24; wx <= ax + 24; wx += 12) fillStrokeCircle(ctx, wx, ay - r + 10 + Math.abs(wx - ax) * 0.35, 3.8, '#9e6ed4', '#e4c8ff', 0.4);
   });
 
   paintHangingLantern(ctx, 112, 134, 1.0, !f.a0, 18);
@@ -265,6 +249,12 @@ function paintChamberAstralMural(ctx, w, h, variantFlags, paletteShift) {
 
   paintStuccoWall(ctx, 18, 152, 128, 264, { lit: '#d8cbb4', mid: '#928680', dark: '#46424c', quoins: true, friezeCol: '#1b477c', friezeY: 16, seed: 611 });
   paintStuccoWall(ctx, 456, 152, 128, 264, { lit: '#d8cbb4', mid: '#928680', dark: '#46424c', quoins: true, friezeCol: '#1b477c', friezeY: 16, seed: 613 });
+  // Glowing golden constellation lines & warm scholar scroll shelves
+  strokeSegs(ctx, [[156, 86, 212, 118], [212, 118, 246, 76], [356, 76, 392, 118], [392, 118, 444, 86]], 'rgba(255,226,138,0.45)', 1.2);
+  for (const sx of [30, 470]) {
+    ctx.fillStyle = '#3b2418'; ctx.fillRect(sx, 286, 102, 48);
+    for (let sy = 294; sy <= 322; sy += 14) { ctx.fillStyle = '#d4a246'; ctx.fillRect(sx + 4, sy, 94, 3); ctx.fillStyle = '#f2dec0'; ctx.fillRect(sx + 8, sy - 6, 86, 5); }
+  }
   paintArchedWindow(ctx, 64, 174, 44, 82, { lit: !f.a3, pointed: true, balcony: true });
   paintArchedWindow(ctx, 494, 174, 44, 82, { lit: !f.a6, pointed: true, balcony: true });
 
